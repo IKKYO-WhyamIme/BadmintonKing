@@ -488,7 +488,7 @@
                 this.vx = 0;
                 this.vy = 0;
                 this.isPlayer = isPlayer;
-                this.speed = 6.2;
+                this.speed = 7.3; // プレイヤーの移動速度をさらにアップ（6.7 → 7.3）
                 this.jumpPower = -12.8;
                 this.gravity = 0.62;
                 this.isGrounded = true;
@@ -1193,23 +1193,54 @@
                 }
 
                 if (character.isSmashing && shuttle.y < GROUND_Y - 75) {
-                    shuttle.vx = dir * 14.5;
-                    shuttle.vy = 5.4;
-                    shuttle.isSmash = true;
-                    shakeTime = 12;
-                    hitStopFrames = 3;
-                    smashFlashAlpha = 0.65;
-                    playHitSound('smash');
-                    createParticles(shuttle.x, shuttle.y, '#fbbf24', 22, 8);
-                    createShockwave(shuttle.x, shuttle.y, '#fbbf24');
-                    showBanner('SMASH!!', '#fbbf24', 550);
+                    const distFromNet = Math.abs(character.x - NET_X);
+                    // CPUの場合は確率で「スマッシュと見せかけたフェイント（ドロップ）」を繰り出す
+                    const isCpuFeint = !character.isPlayer && gameMode !== 'pvp' && Math.random() < (difficulty === 'wbf' ? 0.28 : (difficulty === 'hard' ? 0.22 : 0.12));
+                    if (isCpuFeint) {
+                        shuttle.vx = dir * 6.4;
+                        shuttle.vy = -5.6;
+                        shuttle.isSmash = false;
+                        playHitSound('drop');
+                        createParticles(shuttle.x, shuttle.y, '#c084fc', 14, 4.5);
+                        createShockwave(shuttle.x, shuttle.y, '#c084fc');
+                        showBanner('FEINT!', '#c084fc', 550);
+                    } else if (distFromNet > 300) {
+                        // プレイヤー・CPUともにスマッシュの入らない後方距離にいる時はドリブンスマッシュ
+                        shuttle.vx = dir * 18.2;
+                        shuttle.vy = -1.6;
+                        shuttle.isSmash = true;
+                        shakeTime = 10;
+                        hitStopFrames = 2;
+                        smashFlashAlpha = 0.55;
+                        playHitSound('smash');
+                        createParticles(shuttle.x, shuttle.y, '#38bdf8', 20, 8);
+                        createShockwave(shuttle.x, shuttle.y, '#38bdf8');
+                        showBanner('DRIVEN SMASH!', '#38bdf8', 550);
+                    } else {
+                        shuttle.vx = dir * 15.2; // 横速度は維持
+                        shuttle.vy = 3.1; // 約2.5度水平に近づけた鋭い角度（約14.0度 → 約11.5度）
+                        shuttle.isSmash = true;
+                        shakeTime = 12;
+                        hitStopFrames = 3;
+                        smashFlashAlpha = 0.65;
+                        playHitSound('smash');
+                        createParticles(shuttle.x, shuttle.y, '#fbbf24', 22, 8);
+                        createShockwave(shuttle.x, shuttle.y, '#fbbf24');
+                        showBanner('SMASH!!', '#fbbf24', 550);
+                    }
                 } else if (cpuShotType === 'drive') {
-                    shuttle.vx = dir * 13.4;
-                    shuttle.vy = -1.8;
+                    // 少し浮遊して（軽く跳び上がって）から鋭いドライブを放つ
+                    if (character.isGrounded) {
+                        character.vy = -6.8;
+                        character.isGrounded = false;
+                        createParticles(character.x, GROUND_Y, '#f472b6', 8, 3);
+                    }
+                    shuttle.vx = dir * 19.5;
+                    shuttle.vy = -3.8; // ネットを越えて相手コートへ突き刺さる弾道
                     shuttle.isSmash = false;
-                    shakeTime = 4;
+                    shakeTime = 8;
                     playHitSound('normal');
-                    createParticles(shuttle.x, shuttle.y, '#f472b6', 12, 6);
+                    createParticles(shuttle.x, shuttle.y, '#f472b6', 18, 8);
                     showBanner('DRIVE!', '#f472b6', 450);
                 } else if (cpuShotType === 'hairpin') {
                     shuttle.vx = dir * 4.6;
@@ -1235,8 +1266,10 @@
                     createParticles(shuttle.x, shuttle.y, '#38bdf8', 10, 4);
                     showBanner('DROP!', '#38bdf8', 450);
                 } else if (pressBack) {
-                    shuttle.vx = dir * 10.6;
-                    shuttle.vy = -10.8;
+                    const distFromNet = Math.abs(character.x - NET_X);
+                    const backBoost = distFromNet > 260 ? (distFromNet - 260) * 0.022 : 0;
+                    shuttle.vx = dir * (10.6 + backBoost * 1.45);
+                    shuttle.vy = -(10.8 + backBoost * 1.05);
                     shuttle.isSmash = false;
                     playHitSound('clear');
                     createParticles(shuttle.x, shuttle.y, '#34d399', 10, 4);
@@ -1251,9 +1284,9 @@
                     createParticles(shuttle.x, shuttle.y, '#38bdf8', 8);
                 } else {
                     const distFromNet = Math.abs(character.x - NET_X);
-                    const backBoost = distFromNet > 260 ? (distFromNet - 260) * 0.012 : 0;
-                    shuttle.vx = dir * (9.8 + backBoost);
-                    shuttle.vy = -(10.2 + backBoost * 0.8);
+                    const backBoost = distFromNet > 260 ? (distFromNet - 260) * 0.02 : 0;
+                    shuttle.vx = dir * (9.8 + backBoost * 1.35);
+                    shuttle.vy = -(10.2 + backBoost * 0.95);
                     shuttle.isSmash = false;
                     playHitSound('clear');
                     createParticles(shuttle.x, shuttle.y, '#ffffff', 8);
@@ -1433,10 +1466,12 @@
         let cpuServeDelay = 0;
         let cpuServeTargetX = null;
         let cpuSmashDecisionCooldown = 0;
+        let cpuFeintHoldTimer = 0; // フェイント時の打球ディレイ用タイマー
         let cpuHomeX = LOGIC_WIDTH - 200;
         let cpuHomeTimer = 0;
         function updateCPU() {
             if (cpuSmashDecisionCooldown > 0) cpuSmashDecisionCooldown--;
+            if (cpuFeintHoldTimer > 0) cpuFeintHoldTimer--;
             cpuHomeTimer++;
             if (cpuHomeTimer > 90) {
                 cpuHomeTimer = 0;
@@ -1506,16 +1541,17 @@
                 const distFromNet = cpu.x - NET_X;
                 const shuttleHeight = GROUND_Y - shuttle.y;
 
-                // 明らかに入らない位置（ネットに近すぎる／コート奥すぎる／打点が低すぎる）ではスマッシュしない
+                // 明らかに入らない位置（ネットに近すぎる／打点が低すぎる）ではスマッシュしない
+                // 後方距離（310超）でもドリブンスマッシュが打てるように上限を緩和
                 const isSmashValidPos =
                     distFromNet >= 95 &&
-                    distFromNet <= 310 &&
+                    distFromNet <= 420 &&
                     shuttleHeight >= 155;
 
                 let distanceFactor = 1.0;
                 // コート前半分（ネット際半分：250px未満）ではSMASH確率を大幅に上げる
                 if (distFromNet < 250) distanceFactor = 1.35;
-                else if (distFromNet > 360) distanceFactor = 0.50;
+                else if (distFromNet > 360) distanceFactor = 0.70;
                 const adjustedSmashChance = isSmashValidPos
                     ? Math.min(1.0, config.smashChance * distanceFactor)
                     : 0;
@@ -1533,7 +1569,13 @@
                 // 空中スマッシュ時もしっかりスイングが間に合うよう判定を拡大
                 if (distToShuttle < hitbox.radius + 22 ||
                     (!cpu.isGrounded && shuttle.y > cpu.y - 125 && Math.abs(shuttle.x - cpu.x) < 80)) {
-                    cpu.swing();
+                    // ネット際で一瞬だけスイングをためるディレイフェイント
+                    if (cpuFeintHoldTimer === 0 && distFromNet < 150 && shuttle.y > GROUND_Y - 170 && Math.random() < 0.18) {
+                        cpuFeintHoldTimer = 10;
+                    }
+                    if (cpuFeintHoldTimer <= 0) {
+                        cpu.swing();
+                    }
                 }
             }
         }
