@@ -41,8 +41,8 @@
             <span class="text-lg sm:text-2xl">🏸</span>
             <h1 class="text-sm sm:text-xl font-black tracking-wider text-sky-400">棒人間バドミントン</h1>
         </div>
-        
-        <!-- スコア表示（試合モード・対人戦モード用） -->
+
+        <!-- スコア表示（試合モード・対人戦・デモモード用） -->
         <div id="match-scoreboard" class="flex items-center space-x-4 sm:space-x-8 bg-slate-900 px-4 sm:px-6 py-0.5 sm:py-1 rounded-xl border border-slate-700">
             <div class="text-center">
                 <div id="player-name-match" class="text-[10px] sm:text-xs text-sky-400 font-bold">YOU</div>
@@ -104,12 +104,13 @@
                 <span class="text-sky-300 font-bold">前(→)＋打つ：ドロップ</span> ／ <span class="text-emerald-300 font-bold">後(←)＋打つ：ハイクリア</span><br>
                 <span class="text-amber-400 font-bold">ジャンプ中のスイングで必殺スマッシュ炸裂！</span>
             </p>
-
-            <!-- ゲームモード選択（3択：試合モード / ラリーモード / 対人戦 (2P)） -->
+            <!-- ゲームモード選択（5択：試合モード / ラリーモード / 対人戦 (2P) / CPU vs CPU / CPU ダブルス） -->
             <div class="flex flex-wrap justify-center gap-1.5 sm:space-x-2 mb-3 sm:mb-4 bg-slate-800/90 p-1 rounded-2xl border border-slate-700" id="mode-selector">
                 <button data-mode="match" class="mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow transition">試合モード</button>
                 <button data-mode="rally" class="mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black text-slate-300 hover:text-white transition">ラリーモード</button>
                 <button data-mode="pvp" class="mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black text-slate-300 hover:text-white transition">対人戦 (2P)</button>
+                <button data-mode="demo" class="mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black text-slate-300 hover:text-white transition">CPU vs CPU</button>
+                <button data-mode="demo_doubles" class="mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black text-slate-300 hover:text-white transition">CPU ダブルス</button>
             </div>
             
             <!-- 難易度選択（試合モード時のみ表示） -->
@@ -419,9 +420,77 @@
                 winComments: ['ネット前のフェイントに引っかかったね！', 'スピードなら誰にも負けないよ！'],
                 loseComments: ['は？負けたんだけど幸せーー', '速い展開についてくるなんてすごいよ！最高に楽しかった！'],
                 rallyComments: ['ノンストップの超高速ラリー、最高だね！']
+            },
+            {
+                id: 'aymgc',
+                name: 'A.Y',
+                color: '#c084fc',
+                racketColor: '#7e22ce',
+                hairColor: '#1e1b4b',
+                bandColor: '#ef4444',
+                heightScale: 0.89,
+                bodyWidth: 4.8,
+                winComments: ['どんな球でも拾いに行きます！', '最後まで粘り強く戦えてよかったです！'],
+                loseComments: ['は？負けたんだけど幸せーー', '楽しかったです！また一緒に練習しましょう！'],
+                rallyComments: ['まだまだ続きますよー！いいリズムですね！']
+            },
+            {
+                id: 'asyng',
+                name: 'A.S.Y',
+                color: '#60a5fa',
+                racketColor: '#1d4ed8',
+                hairColor: '#0f172a',
+                bandColor: '#ffffff',
+                heightScale: 0.96,
+                bodyWidth: 4.8,
+                winComments: ['鉄壁のディフェンスは簡単には崩れないよ。', 'いい試合だったね、またコートで会おう！'],
+                loseComments: ['は？負けたんだけど幸せーー', '私の守備を打ち抜くなんてすごい攻撃力だね！'],
+                rallyComments: ['1本も落とさない気持ち、しっかり伝わってくるよ！']
+            },
+            {
+                id: 'tzyng',
+                name: 'T.Z.Y',
+                color: '#f472b6',
+                racketColor: '#db2777',
+                hairColor: '#1e293b',
+                bandColor: '#ef4444',
+                heightScale: 0.93,
+                bodyWidth: 4.6,
+                winComments: ['フェイントに引っかかったね、ふふっ♪', '楽しくトリッキーに戦うのが私流だよ！'],
+                loseComments: ['は？負けたんだけど幸せーー', '私の変幻自在なショットについてくるなんて最高！'],
+                rallyComments: ['すごく楽しいラリー！次はどんなフェイントにしようかな？']
+            },
+            {
+                id: 'nokhr',
+                name: 'N.O',
+                color: '#fb923c',
+                racketColor: '#c2410c',
+                hairColor: '#0f172a',
+                bandColor: '#1e3a8a',
+                heightScale: 0.89,
+                bodyWidth: 4.7,
+                winComments: ['コートの隅々まで走り切りました！', '応援ありがとうございます、ナイスファイトでした！'],
+                loseComments: ['は？負けたんだけど幸せーー', '悔しいけど、全力で走り切れて最高に楽しかったです！'],
+                rallyComments: ['まだまだ走れます！一緒に限界を超えましょう！']
+            },
+            {
+                id: 'kvtds',
+                name: 'K.W',
+                color: '#2dd4bf',
+                racketColor: '#0f766e',
+                hairColor: '#090d16',
+                bandColor: '#facc15',
+                heightScale: 1.00,
+                bodyWidth: 5.0,
+                winComments: ['冷静にチャンスを待てば必ず道は開けるよ。', 'ナイスゲーム！とてもいい勝負だったね。'],
+                loseComments: ['は？負けたんだけど幸せーー', '素晴らしい攻撃だったよ、僕ももっと磨かないとね！'],
+                rallyComments: ['安定したラリーだね、集中して続けよう！']
             }
         ];
         let currentCpuProfile = CPU_ROSTER[0];
+        let currentCpuLeftProfile = CPU_ROSTER[1]; // CPU vs CPU 時の左側CPU選手
+        let currentCpuLeft2Profile = CPU_ROSTER[2]; // CPU ダブルス時の左側パートナー
+        let currentCpuRight2Profile = CPU_ROSTER[3]; // CPU ダブルス時の右側パートナー
         let server = 'player';
         let lastHitter = null;
         let soundEnabled = true;
@@ -806,6 +875,82 @@
                     ctx.moveTo(headX - 11.5, headY - 4);
                     ctx.lineTo(headX + 11.5, headY - 4);
                     ctx.stroke();
+                } else if (this.profileId === 'aymgc') {
+                    // 山口茜選手風：丸みのあるショートボブ＋赤いヘアバンド＋小さなポニーテール
+                    ctx.fillStyle = this.hairColor;
+                    ctx.beginPath();
+                    ctx.arc(headX, headY - 2, 13.6, Math.PI * 0.85, Math.PI * 2.15);
+                    ctx.fill();
+                    const tailWave = Math.sin(this.idleTimer * 3 + this.walkCycle) * 3;
+                    ctx.beginPath();
+                    ctx.ellipse(headX - dir * 15, headY + 1 + tailWave * 0.4, 5.5, 4, dir * 0.35, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = this.bandColor;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(headX - 12, headY - 4.5);
+                    ctx.lineTo(headX + 12, headY - 4.5);
+                    ctx.stroke();
+                } else if (this.profileId === 'asyng') {
+                    // アン・セヨン選手風：すっきりした黒髪ボブ＋白いヘアバンド
+                    ctx.fillStyle = this.hairColor;
+                    ctx.beginPath();
+                    ctx.arc(headX, headY - 2.5, 13.8, Math.PI * 0.88, Math.PI * 2.12);
+                    ctx.fill();
+                    ctx.fillRect(headX - 13.5, headY - 3, 4.5, 11);
+                    ctx.fillRect(headX + 9, headY - 3, 4.5, 11);
+                    ctx.strokeStyle = this.bandColor;
+                    ctx.lineWidth = 2.8;
+                    ctx.beginPath();
+                    ctx.moveTo(headX - 12, headY - 5);
+                    ctx.lineTo(headX + 12, headY - 5);
+                    ctx.stroke();
+                } else if (this.profileId === 'tzyng') {
+                    // タイ・ツーイン選手風：お団子ヘア＋赤いバンド
+                    ctx.fillStyle = this.hairColor;
+                    ctx.beginPath();
+                    ctx.arc(headX, headY - 2.5, 13.4, Math.PI * 0.92, Math.PI * 2.08);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(headX - dir * 11, headY - 11, 5.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = this.bandColor;
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(headX - 11.5, headY - 4.5);
+                    ctx.lineTo(headX + 11.5, headY - 4.5);
+                    ctx.stroke();
+                } else if (this.profileId === 'nokhr') {
+                    // 奥原希望選手風：元気な高めのポニーテール＋紺色のヘアバンド
+                    ctx.fillStyle = this.hairColor;
+                    ctx.beginPath();
+                    ctx.arc(headX, headY - 2.5, 13.4, Math.PI * 0.92, Math.PI * 2.08);
+                    ctx.fill();
+                    const tailWave = Math.sin(this.idleTimer * 4 + this.walkCycle) * 4;
+                    ctx.beginPath();
+                    ctx.moveTo(headX - dir * 10, headY - 9);
+                    ctx.quadraticCurveTo(headX - dir * 22, headY - 12 + tailWave, headX - dir * 24, headY + 2 + tailWave);
+                    ctx.quadraticCurveTo(headX - dir * 16, headY - 2 + tailWave * 0.5, headX - dir * 10, headY - 4);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = this.bandColor;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(headX - 12, headY - 4.5);
+                    ctx.lineTo(headX + 12, headY - 4.5);
+                    ctx.stroke();
+                } else if (this.profileId === 'kvtds') {
+                    // クンラブット選手風：シャープなショートヘア＋ゴールドのヘアバンド
+                    ctx.fillStyle = this.hairColor;
+                    ctx.beginPath();
+                    ctx.arc(headX, headY - 2.5, 13.5, Math.PI * 0.95, Math.PI * 2.05);
+                    ctx.fill();
+                    ctx.strokeStyle = this.bandColor;
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(headX - 12, headY - 4.5);
+                    ctx.lineTo(headX + 12, headY - 4.5);
+                    ctx.stroke();
                 }
 
                 // 3.5 表情
@@ -1081,7 +1226,9 @@
         }
 
         const player = new Stickman(220, true);
+        const player2 = new Stickman(370, true); // ダブルス時の左側前衛
         const cpu = new Stickman(LOGIC_WIDTH - 220, false);
+        const cpu2 = new Stickman(LOGIC_WIDTH - 370, false); // ダブルス時の右側前衛
         const shuttle = new Shuttle();
 
         function createParticles(x, y, color, count = 12, speedScale = 6) {
@@ -1162,26 +1309,26 @@
                 if (gameMode !== 'rally' && rallyCount > maxMatchRally) {
                     maxMatchRally = rallyCount;
                 }
-                rallyCountEl.textContent = rallyCount;
-                rallyModeCountEl.textContent = rallyCount;
-
-                const isHumanP1 = character.isPlayer;
+                // 各プレイヤーの「前（ネット方向）」「後（自コート奥方向）」入力判定
+                const isHumanP1 = character.isPlayer && gameMode !== 'demo';
                 const isHumanP2 = !character.isPlayer && gameMode === 'pvp';
                 let pressForward = isHumanP1 ? keys.right : (isHumanP2 ? keysP2.left : false);
                 let pressBack = isHumanP1 ? keys.left : (isHumanP2 ? keysP2.right : false);
 
                 let cpuShotType = null;
-                if (!character.isPlayer && gameMode !== 'pvp') {
-                    const playerDistFromNet = NET_X - player.x;
-                    const cpuDistFromNet = cpu.x - NET_X;
+                const isCpuControlled = (character.isPlayer && (gameMode === 'demo' || gameMode === 'demo_doubles')) || (!character.isPlayer && gameMode !== 'pvp');
+                if (isCpuControlled) {
+                    const opponent = character.isPlayer ? cpu : player;
+                    const opponentDistFromNet = Math.abs(opponent.x - NET_X);
+                    const myDistFromNet = Math.abs(character.x - NET_X);
                     const r = Math.random();
 
-                    if (cpuDistFromNet < 120 && shuttle.y > GROUND_Y - 165) {
+                    if (myDistFromNet < 120 && shuttle.y > GROUND_Y - 165) {
                         if (r < 0.55) cpuShotType = 'hairpin';
                         else cpuShotType = 'lob';
-                    } else if (playerDistFromNet > 260 && r < 0.48) {
+                    } else if (opponentDistFromNet > 260 && r < 0.48) {
                         pressForward = true;
-                    } else if (playerDistFromNet < 140 && r < 0.55) {
+                    } else if (opponentDistFromNet < 140 && r < 0.55) {
                         pressBack = true;
                     } else if (shuttle.y < GROUND_Y - 90 && shuttle.y > GROUND_Y - 190 && r < 0.35) {
                         cpuShotType = 'drive';
@@ -1195,7 +1342,7 @@
                 if (character.isSmashing && shuttle.y < GROUND_Y - 75) {
                     const distFromNet = Math.abs(character.x - NET_X);
                     // CPUの場合は確率で「スマッシュと見せかけたフェイント（ドロップ）」を繰り出す
-                    const isCpuFeint = !character.isPlayer && gameMode !== 'pvp' && Math.random() < (difficulty === 'wbf' ? 0.28 : (difficulty === 'hard' ? 0.22 : 0.12));
+                    const isCpuFeint = isCpuControlled && Math.random() < (difficulty === 'wbf' ? 0.28 : (difficulty === 'hard' ? 0.22 : 0.12));
                     if (isCpuFeint) {
                         shuttle.vx = dir * 6.4;
                         shuttle.vy = -5.6;
@@ -1376,23 +1523,29 @@
             rallyCountEl.textContent = 0;
 
             const isPvp = (gameMode === 'pvp');
-            const p1Name = isPvp ? 'P1' : 'YOU';
-            const p2Name = isPvp ? 'P2' : currentCpuProfile.name;
+            const isDemo = (gameMode === 'demo');
+            const isDemoDoubles = (gameMode === 'demo_doubles');
+            const p1Name = isPvp ? 'P1' : (isDemo ? currentCpuLeftProfile.name : (isDemoDoubles ? `${currentCpuLeftProfile.name}&${currentCpuLeft2Profile.name}` : 'YOU'));
+            const p2Name = isPvp ? 'P2' : (isDemoDoubles ? `${currentCpuProfile.name}&${currentCpuRight2Profile.name}` : currentCpuProfile.name);
 
             if (winner === 'player') {
                 playerScore++;
                 playerScoreEl.textContent = playerScore;
                 server = 'player';
                 player.setEmotion('happy', 80);
+                player2.setEmotion('happy', 80);
                 cpu.setEmotion('sad', 80);
+                cpu2.setEmotion('sad', 80);
                 playPointSound(true);
-                showBanner(reasonText ? `${p1Name} POINT! (${reasonText})` : `${p1Name} POINT!`, '#38bdf8', 1100);
+                showBanner(reasonText ? `${p1Name} POINT! (${reasonText})` : `${p1Name} POINT!`, (isDemo || isDemoDoubles) ? currentCpuLeftProfile.color : '#38bdf8', 1100);
             } else {
                 cpuScore++;
                 cpuScoreEl.textContent = cpuScore;
                 server = 'cpu';
                 player.setEmotion('sad', 80);
+                player2.setEmotion('sad', 80);
                 cpu.setEmotion('happy', 80);
+                cpu2.setEmotion('happy', 80);
                 playPointSound(!isPvp ? false : true);
                 showBanner(reasonText ? `${p2Name} POINT! (${reasonText})` : `${p2Name} POINT!`, '#fb7185', 1100);
             }
@@ -1411,9 +1564,24 @@
                         overlayDesc.innerHTML = `最終スコア：P1 ${playerScore} - ${cpuScore} P2<br><span class="text-amber-300 font-bold">最長ラリー：${maxMatchRally} 回</span>`;
                         rallyRankingBox.classList.add('hidden');
                         cpuCommentBox.classList.add('hidden');
-                        lastShareText = `対人戦 (2P) で ${isP1Win ? 'P1' : 'P2'} が (${playerScore} : ${cpuScore}) で勝利しました！（最長ラリー: ${maxMatchRally}回）`;
-                        shareXBtn.classList.remove('hidden');
-                        startBtn.textContent = 'もう一度対人戦！';
+                    } else if (isDemo || isDemoDoubles) {
+                        const winProfile = isP1Win ? currentCpuLeftProfile : currentCpuProfile;
+                        const winTeamName = isDemoDoubles
+                            ? (isP1Win ? `${currentCpuLeftProfile.name} & ${currentCpuLeft2Profile.name}` : `${currentCpuProfile.name} & ${currentCpuRight2Profile.name}`)
+                            : winProfile.name;
+                        overlayBadge.textContent = isDemoDoubles ? 'CPU DOUBLES RESULT!' : 'CPU vs CPU RESULT!';
+                        overlayTitle.textContent = `${winTeamName} WIN!!`;
+                        overlayTitle.className = 'text-2xl sm:text-5xl font-black mb-2 sm:mb-3 text-amber-400';
+                        overlayDesc.innerHTML = `最終スコア：${p1Name} ${playerScore} - ${cpuScore} ${p2Name}<br><span class="text-amber-300 font-bold">最長ラリー：${maxMatchRally} 回</span>`;
+                        rallyRankingBox.classList.add('hidden');
+                        cpuCommentDot.style.backgroundColor = winProfile.color;
+                        cpuCommentName.style.color = winProfile.color;
+                        cpuCommentName.textContent = winTeamName;
+                        const comment = winProfile.winComments[Math.floor(Math.random() * winProfile.winComments.length)];
+                        cpuCommentText.textContent = `「${comment}」`;
+                        cpuCommentBox.classList.remove('hidden');
+                        shareXBtn.classList.add('hidden');
+                        startBtn.textContent = isDemoDoubles ? 'もう一度ダブルス観戦！' : 'もう一度デモ観戦！';
                     } else {
                         const diffLabelMap = { easy: 'よわい', normal: 'ふつう', hard: 'つよい', wbf: 'WBF' };
                         const diffLabel = diffLabelMap[difficulty] || 'ふつう';
@@ -1441,7 +1609,9 @@
             } else {
                 setTimeout(() => {
                     player.reset();
+                    player2.reset();
                     cpu.reset();
+                    cpu2.reset();
                     shuttle.reset(server);
                     gameState = 'SERVE';
                 }, 1200);
@@ -1462,119 +1632,197 @@
             }, duration);
         }
 
-        // ★ CPU AI制御（スマッシュ頻度強化版）
+        // ★ CPU AI制御（左右両対応：スマッシュ頻度強化版）
         let cpuServeDelay = 0;
         let cpuServeTargetX = null;
         let cpuSmashDecisionCooldown = 0;
-        let cpuFeintHoldTimer = 0; // フェイント時の打球ディレイ用タイマー
+        let cpuFeintHoldTimer = 0;
         let cpuHomeX = LOGIC_WIDTH - 200;
         let cpuHomeTimer = 0;
-        function updateCPU() {
-            if (cpuSmashDecisionCooldown > 0) cpuSmashDecisionCooldown--;
-            if (cpuFeintHoldTimer > 0) cpuFeintHoldTimer--;
-            cpuHomeTimer++;
-            if (cpuHomeTimer > 90) {
-                cpuHomeTimer = 0;
-                cpuHomeX = NET_X + 180 + Math.random() * 190;
+
+        let cpuLeftServeDelay = 0;
+        let cpuLeftServeTargetX = null;
+        let cpuLeftSmashDecisionCooldown = 0;
+        let cpuLeftFeintHoldTimer = 0;
+        let cpuLeftHomeX = 200;
+        let cpuLeftHomeTimer = 0;
+        function updateCPU(character = cpu, role = 'single') {
+            const isLeft = character.isPlayer;
+            const dir = isLeft ? 1 : -1;
+            const mySide = isLeft ? 'player' : 'cpu';
+            const isFront = (role === 'front');
+
+            if (isLeft) {
+                if (cpuLeftSmashDecisionCooldown > 0) cpuLeftSmashDecisionCooldown--;
+                if (cpuLeftFeintHoldTimer > 0) cpuLeftFeintHoldTimer--;
+                cpuLeftHomeTimer++;
+                if (cpuLeftHomeTimer > 90) {
+                    cpuLeftHomeTimer = 0;
+                    cpuLeftHomeX = NET_X - 180 - Math.random() * 190;
+                }
+            } else {
+                if (cpuSmashDecisionCooldown > 0) cpuSmashDecisionCooldown--;
+                if (cpuFeintHoldTimer > 0) cpuFeintHoldTimer--;
+                cpuHomeTimer++;
+                if (cpuHomeTimer > 90) {
+                    cpuHomeTimer = 0;
+                    cpuHomeX = NET_X + 180 + Math.random() * 190;
+                }
             }
-            const effectiveDiff = gameMode === 'rally' ? 'wbf' : difficulty;
-            // スマッシュ確率と反応範囲を大幅に強化
+
+            const effectiveDiff = (gameMode === 'rally' || gameMode === 'demo' || gameMode === 'demo_doubles') ? 'wbf' : difficulty;
             const config = {
-                easy:   { speed: 4.4, reactX: NET_X - 60,  smashChance: 0.55, errorMargin: 28 },
-                normal: { speed: 5.8, reactX: NET_X - 150, smashChance: 0.82, errorMargin: 14 },
-                hard:   { speed: 7.2, reactX: 0,           smashChance: 0.95, errorMargin: 5 },
-                wbf:    { speed: 8.8, reactX: 0,           smashChance: gameMode === 'rally' ? 0.35 : 1.00, errorMargin: 2 }
+                easy:   { speed: 4.4, reactOffset: 60,  smashChance: 0.55, errorMargin: 28 },
+                normal: { speed: 5.8, reactOffset: 150, smashChance: 0.82, errorMargin: 14 },
+                hard:   { speed: 7.2, reactOffset: 500, smashChance: 0.95, errorMargin: 5 },
+                wbf:    { speed: 8.8, reactOffset: 500, smashChance: gameMode === 'rally' ? 0.35 : 1.00, errorMargin: 2 }
             }[effectiveDiff];
 
-            cpu.speed = config.speed;
+            character.speed = config.speed;
 
-            if (gameState === 'SERVE' && server === 'cpu') {
-                if (cpuServeTargetX === null) {
-                    const minServeX = NET_X + SERVICE_LINE_OFFSET + 10;
-                    const maxServeX = LOGIC_WIDTH - 110;
-                    cpuServeTargetX = minServeX + Math.random() * (maxServeX - minServeX);
+            if (gameState === 'SERVE' && server === mySide) {
+                // ダブルス時は後衛（back）のみサーブを担当
+                if (isFront) {
+                    character.vx = 0;
+                    return;
+                }
+                let targetServeX = isLeft ? cpuLeftServeTargetX : cpuServeTargetX;
+                if (targetServeX === null) {
+                    if (isLeft) {
+                        const minServeX = COURT_LEFT + 30;
+                        const maxServeX = NET_X - SERVICE_LINE_OFFSET - 10;
+                        targetServeX = minServeX + Math.random() * (maxServeX - minServeX);
+                        cpuLeftServeTargetX = targetServeX;
+                    } else {
+                        const minServeX = NET_X + SERVICE_LINE_OFFSET + 10;
+                        const maxServeX = COURT_RIGHT - 30;
+                        targetServeX = minServeX + Math.random() * (maxServeX - minServeX);
+                        cpuServeTargetX = targetServeX;
+                    }
                 }
 
-                const diffServeX = cpuServeTargetX - cpu.x;
+                const diffServeX = targetServeX - character.x;
                 if (Math.abs(diffServeX) > 10) {
-                    cpu.vx = Math.sign(diffServeX) * (cpu.speed * 0.65);
+                    character.vx = Math.sign(diffServeX) * (character.speed * 0.65);
                 } else {
-                    cpu.vx = 0;
-                    cpuServeDelay++;
-                    if (cpuServeDelay > 45) {
-                        cpu.swing();
-                        cpuServeDelay = 0;
-                        cpuServeTargetX = null;
+                    character.vx = 0;
+                    if (isLeft) {
+                        cpuLeftServeDelay++;
+                        if (cpuLeftServeDelay > 45) {
+                            character.swing();
+                            cpuLeftServeDelay = 0;
+                            cpuLeftServeTargetX = null;
+                        }
+                    } else {
+                        cpuServeDelay++;
+                        if (cpuServeDelay > 45) {
+                            character.swing();
+                            cpuServeDelay = 0;
+                            cpuServeTargetX = null;
+                        }
                     }
                 }
                 return;
             } else {
-                cpuServeDelay = 0;
-                cpuServeTargetX = null;
+                if (isLeft) {
+                    cpuLeftServeDelay = 0;
+                    cpuLeftServeTargetX = null;
+                } else {
+                    cpuServeDelay = 0;
+                    cpuServeTargetX = null;
+                }
             }
 
             if (gameState !== 'PLAYING') {
-                cpu.vx = 0;
+                character.vx = 0;
                 return;
             }
 
-            let targetX = cpuHomeX;
+            let targetX = isLeft ? cpuLeftHomeX : cpuHomeX;
+            if (isFront) {
+                // 前衛はネット際をキープ
+                targetX = isLeft ? (NET_X - 115) : (NET_X + 115);
+            } else if (role === 'back') {
+                // 後衛はコート中盤〜奥をキープ
+                targetX = isLeft ? (NET_X - 285) : (NET_X + 285);
+            }
+
             const isNetTopBall = Math.abs(shuttle.x - NET_X) <= 18 && shuttle.y <= NET_TOP_Y + 6;
-            if (shuttle.x > config.reactX || shuttle.vx > 0 || isNetTopBall) {
-                const predictX = isNetTopBall ? (NET_X + 32) : (shuttle.x + shuttle.vx * 10);
-                const minTargetX = isNetTopBall ? (NET_X + 28) : (NET_X + 46);
-                targetX = Math.max(minTargetX, Math.min(LOGIC_WIDTH - 45, predictX + 26));
+            const shuttleComing = isLeft
+                ? (shuttle.x < NET_X + config.reactOffset || shuttle.vx < 0 || isNetTopBall)
+                : (shuttle.x > NET_X - config.reactOffset || shuttle.vx > 0 || isNetTopBall);
+
+            if (shuttleComing) {
+                const predictX = isNetTopBall ? (NET_X - dir * 32) : (shuttle.x + shuttle.vx * 10);
+                if (role === 'front') {
+                    // 前衛はネット寄り（240px以内）の球を積極的に追う
+                    const inFrontZone = Math.abs(predictX - NET_X) < 240;
+                    if (inFrontZone || isNetTopBall) {
+                        if (isLeft) targetX = Math.max(NET_X - 230, Math.min(NET_X - 30, predictX - 20));
+                        else targetX = Math.max(NET_X + 30, Math.min(NET_X + 230, predictX + 20));
+                    }
+                } else if (role === 'back') {
+                    // 後衛は後方（160pxより奥）の球を主に追う
+                    if (Math.abs(predictX - NET_X) >= 160) {
+                        if (isLeft) targetX = Math.max(45, Math.min(NET_X - 150, predictX - 26));
+                        else targetX = Math.max(NET_X + 150, Math.min(LOGIC_WIDTH - 45, predictX + 26));
+                    }
+                } else {
+                    if (isLeft) {
+                        const maxTargetX = isNetTopBall ? (NET_X - 28) : (NET_X - 46);
+                        targetX = Math.max(45, Math.min(maxTargetX, predictX - 26));
+                    } else {
+                        const minTargetX = isNetTopBall ? (NET_X + 28) : (NET_X + 46);
+                        targetX = Math.max(minTargetX, Math.min(LOGIC_WIDTH - 45, predictX + 26));
+                    }
+                }
             }
 
-            const diffX = targetX - cpu.x;
-            if (Math.abs(diffX) > config.errorMargin) {
-                cpu.vx = Math.sign(diffX) * cpu.speed;
-            } else {
-                cpu.vx = 0;
-            }
+            const diffX = targetX - character.x;
+            character.vx = Math.abs(diffX) > config.errorMargin ? Math.sign(diffX) * character.speed : 0;
 
-            const hitbox = cpu.getRacketHitbox();
+            const hitbox = character.getRacketHitbox();
             const distToShuttle = Math.hypot(shuttle.x - hitbox.x, shuttle.y - hitbox.y);
-            const canReachShuttle = (shuttle.x >= NET_X) || isNetTopBall;
+            const canReachShuttle = isLeft ? ((shuttle.x <= NET_X) || isNetTopBall) : ((shuttle.x >= NET_X) || isNetTopBall);
+            const isBallInFront = isLeft ? (shuttle.x > character.x - 25) : (shuttle.x < character.x + 25);
 
-            if (gameState === 'PLAYING' && canReachShuttle && shuttle.x < cpu.x + 25 && lastHitter !== 'cpu') {
-                const distFromNet = cpu.x - NET_X;
+            if (gameState === 'PLAYING' && canReachShuttle && isBallInFront && lastHitter !== mySide) {
+                const distFromNet = Math.abs(character.x - NET_X);
                 const shuttleHeight = GROUND_Y - shuttle.y;
 
-                // 明らかに入らない位置（ネットに近すぎる／打点が低すぎる）ではスマッシュしない
-                // 後方距離（310超）でもドリブンスマッシュが打てるように上限を緩和
                 const isSmashValidPos =
                     distFromNet >= 95 &&
                     distFromNet <= 420 &&
                     shuttleHeight >= 155;
 
                 let distanceFactor = 1.0;
-                // コート前半分（ネット際半分：250px未満）ではSMASH確率を大幅に上げる
                 if (distFromNet < 250) distanceFactor = 1.35;
                 else if (distFromNet > 360) distanceFactor = 0.70;
                 const adjustedSmashChance = isSmashValidPos
                     ? Math.min(1.0, config.smashChance * distanceFactor)
                     : 0;
 
-                // 高めに来たシャトルへ積極的にジャンプスマッシュを狙う
+                const cooldown = isLeft ? cpuLeftSmashDecisionCooldown : cpuSmashDecisionCooldown;
                 if (shuttle.y < GROUND_Y - 155 && shuttle.y > GROUND_Y - 310 &&
-                    Math.abs(shuttle.x - (cpu.x - 35)) < 95 && cpu.isGrounded &&
-                    cpuSmashDecisionCooldown <= 0 && isSmashValidPos) {
-                    cpuSmashDecisionCooldown = 20; // 再抽選クールダウン短縮
+                    Math.abs(shuttle.x - (character.x + dir * 35)) < 95 && character.isGrounded &&
+                    cooldown <= 0 && isSmashValidPos) {
+                    if (isLeft) cpuLeftSmashDecisionCooldown = 20;
+                    else cpuSmashDecisionCooldown = 20;
                     if (Math.random() < adjustedSmashChance) {
-                        cpu.jump();
+                        character.jump();
                     }
                 }
 
-                // 空中スマッシュ時もしっかりスイングが間に合うよう判定を拡大
                 if (distToShuttle < hitbox.radius + 22 ||
-                    (!cpu.isGrounded && shuttle.y > cpu.y - 125 && Math.abs(shuttle.x - cpu.x) < 80)) {
-                    // ネット際で一瞬だけスイングをためるディレイフェイント
-                    if (cpuFeintHoldTimer === 0 && distFromNet < 150 && shuttle.y > GROUND_Y - 170 && Math.random() < 0.18) {
-                        cpuFeintHoldTimer = 10;
+                    (!character.isGrounded && shuttle.y > character.y - 125 && Math.abs(shuttle.x - character.x) < 80)) {
+                    let holdTimer = isLeft ? cpuLeftFeintHoldTimer : cpuFeintHoldTimer;
+                    if (holdTimer === 0 && distFromNet < 150 && shuttle.y > GROUND_Y - 170 && Math.random() < 0.18) {
+                        if (isLeft) cpuLeftFeintHoldTimer = 10;
+                        else cpuFeintHoldTimer = 10;
+                        holdTimer = 10;
                     }
-                    if (cpuFeintHoldTimer <= 0) {
-                        cpu.swing();
+                    if (holdTimer <= 0) {
+                        character.swing();
                     }
                 }
             }
@@ -1672,6 +1920,14 @@
                     msg = server === 'player'
                         ? 'P1のサーブ！Spaceキー（または左の「打」）でサーブ'
                         : 'P2のサーブ！Enterキー（または右の「打」）でサーブ';
+                } else if (gameMode === 'demo') {
+                    msg = server === 'player'
+                        ? `DEMO: ${currentCpuLeftProfile.name} のサーブ準備中...`
+                        : `DEMO: ${currentCpuProfile.name} のサーブ準備中...`;
+                } else if (gameMode === 'demo_doubles') {
+                    msg = server === 'player'
+                        ? `DOUBLES: ${currentCpuLeftProfile.name} & ${currentCpuLeft2Profile.name} のサーブ...`
+                        : `DOUBLES: ${currentCpuProfile.name} & ${currentCpuRight2Profile.name} のサーブ...`;
                 } else {
                     msg = server === 'player'
                         ? 'あなたのサーブ！「打つ！」またはスペースキーでサーブ'
@@ -1752,6 +2008,41 @@
                 playerNameMatchEl.style.color = PLAYER_SKINS[selectedSkinKey].color;
                 cpuNameMatchEl.textContent = 'P2';
                 cpuNameMatchEl.style.color = PLAYER_SKINS[selectedP2SkinKey].color;
+            } else if (gameMode === 'demo') {
+                const leftIdx = Math.floor(Math.random() * CPU_ROSTER.length);
+                let rightIdx = Math.floor(Math.random() * CPU_ROSTER.length);
+                if (rightIdx === leftIdx) rightIdx = (leftIdx + 1) % CPU_ROSTER.length;
+                currentCpuLeftProfile = CPU_ROSTER[leftIdx];
+                currentCpuProfile = CPU_ROSTER[rightIdx];
+
+                player.applyCpuProfile(currentCpuLeftProfile);
+                cpu.applyCpuProfile(currentCpuProfile);
+
+                playerNameMatchEl.textContent = currentCpuLeftProfile.name;
+                playerNameMatchEl.style.color = currentCpuLeftProfile.color;
+                cpuNameMatchEl.textContent = currentCpuProfile.name;
+                cpuNameMatchEl.style.color = currentCpuProfile.color;
+            } else if (gameMode === 'demo_doubles') {
+                // 重複しない4名のスター選手をランダム選出
+                const indices = [];
+                while (indices.length < 4) {
+                    const idx = Math.floor(Math.random() * CPU_ROSTER.length);
+                    if (!indices.includes(idx)) indices.push(idx);
+                }
+                currentCpuLeftProfile = CPU_ROSTER[indices[0]];
+                currentCpuLeft2Profile = CPU_ROSTER[indices[1]];
+                currentCpuProfile = CPU_ROSTER[indices[2]];
+                currentCpuRight2Profile = CPU_ROSTER[indices[3]];
+
+                player.applyCpuProfile(currentCpuLeftProfile);
+                player2.applyCpuProfile(currentCpuLeft2Profile);
+                cpu.applyCpuProfile(currentCpuProfile);
+                cpu2.applyCpuProfile(currentCpuRight2Profile);
+
+                playerNameMatchEl.textContent = `${currentCpuLeftProfile.name}&${currentCpuLeft2Profile.name}`;
+                playerNameMatchEl.style.color = currentCpuLeftProfile.color;
+                cpuNameMatchEl.textContent = `${currentCpuProfile.name}&${currentCpuRight2Profile.name}`;
+                cpuNameMatchEl.style.color = currentCpuProfile.color;
             } else {
                 currentCpuProfile = CPU_ROSTER[Math.floor(Math.random() * CPU_ROSTER.length)];
                 cpu.applyCpuProfile(currentCpuProfile);
@@ -1773,7 +2064,9 @@
             rallyModeCountEl.textContent = 0;
             server = 'player';
             player.reset();
+            player2.reset();
             cpu.reset();
+            cpu2.reset();
             shuttle.reset('player');
             gameState = 'SERVE';
 
@@ -1788,6 +2081,9 @@
             if (gameMode === 'pvp') {
                 soloControls.classList.add('hidden');
                 pvpControls.classList.remove('hidden');
+            } else if (gameMode === 'demo' || gameMode === 'demo_doubles') {
+                soloControls.classList.add('hidden');
+                pvpControls.classList.add('hidden');
             } else {
                 pvpControls.classList.add('hidden');
                 soloControls.classList.remove('hidden');
@@ -1824,31 +2120,51 @@
                 hitStopFrames--;
             } else {
                 if (gameState === 'SERVE' || gameState === 'PLAYING') {
-                    player.vx = 0;
-                    if (keys.left) player.vx = -player.speed;
-                    if (keys.right) player.vx = player.speed;
-                    if (keys.up) player.jump();
-                    if (keys.swing) player.swing();
-
-                    if (gameMode === 'pvp') {
-                        cpu.vx = 0;
-                        if (keysP2.left) cpu.vx = -cpu.speed;
-                        if (keysP2.right) cpu.vx = cpu.speed;
-                        if (keysP2.up) cpu.jump();
-                        if (keysP2.swing) cpu.swing();
+                    if (gameMode === 'demo') {
+                        updateCPU(player, 'single');
+                        updateCPU(cpu, 'single');
+                    } else if (gameMode === 'demo_doubles') {
+                        updateCPU(player, 'back');
+                        updateCPU(player2, 'front');
+                        updateCPU(cpu, 'back');
+                        updateCPU(cpu2, 'front');
                     } else {
-                        updateCPU();
+                        player.vx = 0;
+                        if (keys.left) player.vx = -player.speed;
+                        if (keys.right) player.vx = player.speed;
+                        if (keys.up) player.jump();
+                        if (keys.swing) player.swing();
+
+                        if (gameMode === 'pvp') {
+                            cpu.vx = 0;
+                            if (keysP2.left) cpu.vx = -cpu.speed;
+                            if (keysP2.right) cpu.vx = cpu.speed;
+                            if (keysP2.up) cpu.jump();
+                            if (keysP2.swing) cpu.swing();
+                        } else {
+                            updateCPU(cpu, 'single');
+                        }
                     }
                 } else {
                     player.vx = 0;
+                    player2.vx = 0;
                     cpu.vx = 0;
+                    cpu2.vx = 0;
                 }
 
                 player.update();
                 cpu.update();
+                if (gameMode === 'demo_doubles') {
+                    player2.update();
+                    cpu2.update();
+                }
 
                 checkRacketHit(player);
                 checkRacketHit(cpu);
+                if (gameMode === 'demo_doubles') {
+                    checkRacketHit(player2);
+                    checkRacketHit(cpu2);
+                }
 
                 shuttle.update();
             }
@@ -1867,7 +2183,9 @@
 
             drawCourt();
             player.draw(ctx);
+            if (gameMode === 'demo_doubles') player2.draw(ctx);
             cpu.draw(ctx);
+            if (gameMode === 'demo_doubles') cpu2.draw(ctx);
             shuttle.draw(ctx);
             updateAndDrawParticles();
             drawSmashSpeedLines();
@@ -1974,6 +2292,14 @@
                     '<span class="text-sky-300 font-bold">【1P（左）】</span>移動：A / D ｜ 跳：W ｜ 打：Space<br>' +
                     '<span class="text-rose-300 font-bold">【2P（右）】</span>移動：← / → ｜ 跳：↑ ｜ 打：Enter<br>' +
                     '<span class="text-amber-400 font-bold">前＋打：ドロップ ／ 後＋打：ハイクリア ／ 空中＋打：スマッシュ</span>';
+            } else if (gameMode === 'demo') {
+                overlayDesc.innerHTML =
+                    '<span class="text-purple-300 font-bold">歴代スター選手同士の超ハイレベルCPU対戦！</span><br>' +
+                    'スマッシュ・ドリブンスマッシュ・フェイント・ドライブが飛び交うデモ試合を観戦しよう！';
+            } else if (gameMode === 'demo_doubles') {
+                overlayDesc.innerHTML =
+                    '<span class="text-amber-300 font-bold">歴代スター選手4人による超高速ダブルスデモ！</span><br>' +
+                    '前衛と後衛が連携し、激しいラリーとスマッシュの応酬が繰り広げられます！';
             } else {
                 overlayDesc.innerHTML =
                     '【操作】移動・ジャンプ・スイングで白熱のラリー！<br>' +
@@ -2017,6 +2343,28 @@
                     overlayBadge.textContent = '2P 7点先取マッチ！';
                     startBtn.textContent = '対人戦開始！';
                     startBtn.className = 'game-btn px-6 sm:px-8 py-3 sm:py-3.5 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-black text-base sm:text-lg rounded-2xl tracking-wider';
+                } else if (gameMode === 'demo') {
+                    btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-purple-600 text-white shadow transition';
+                    difficultySelector.classList.add('hidden');
+                    p2SkinSelector.classList.add('hidden');
+                    p1ColorLabel.textContent = 'マイカラー:';
+                    rallyModeInfo.classList.add('hidden');
+                    soloControls.classList.add('hidden');
+                    pvpControls.classList.add('hidden');
+                    overlayBadge.textContent = 'DEMONSTRATION MATCH';
+                    startBtn.textContent = 'デモ観戦開始！';
+                    startBtn.className = 'game-btn px-6 sm:px-8 py-3 sm:py-3.5 bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:from-purple-400 hover:to-fuchsia-500 text-white font-black text-base sm:text-lg rounded-2xl tracking-wider';
+                } else if (gameMode === 'demo_doubles') {
+                    btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-600 text-white shadow transition';
+                    difficultySelector.classList.add('hidden');
+                    p2SkinSelector.classList.add('hidden');
+                    p1ColorLabel.textContent = 'マイカラー:';
+                    rallyModeInfo.classList.add('hidden');
+                    soloControls.classList.add('hidden');
+                    pvpControls.classList.add('hidden');
+                    overlayBadge.textContent = 'DOUBLES DEMONSTRATION';
+                    startBtn.textContent = 'ダブルス観戦開始！';
+                    startBtn.className = 'game-btn px-6 sm:px-8 py-3 sm:py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-black text-base sm:text-lg rounded-2xl tracking-wider';
                 } else {
                     btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow transition';
                     difficultySelector.classList.remove('hidden');
@@ -2120,6 +2468,12 @@
             } else if (gameMode === 'pvp') {
                 overlayBadge.textContent = '2P 7点先取マッチ！';
                 startBtn.textContent = '対人戦開始！';
+            } else if (gameMode === 'demo') {
+                overlayBadge.textContent = 'DEMONSTRATION MATCH';
+                startBtn.textContent = 'デモ観戦開始！';
+            } else if (gameMode === 'demo_doubles') {
+                overlayBadge.textContent = 'DOUBLES DEMONSTRATION';
+                startBtn.textContent = 'ダブルス観戦開始！';
             } else {
                 overlayBadge.textContent = '7点先取マッチ！';
                 startBtn.textContent = '試合開始！';
