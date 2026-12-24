@@ -78,6 +78,9 @@
 
         <!-- 音声ミュート＆リセットボタン -->
         <div class="flex items-center space-x-1.5 sm:space-x-2">
+            <button id="help-btn" class="p-1.5 sm:p-2 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs sm:text-sm font-black transition" title="操作説明">
+                ❓
+            </button>
             <button id="sound-btn" class="p-1.5 sm:p-2 bg-slate-700 hover:bg-slate-600 rounded-xl text-sm sm:text-base transition" title="音声切替">
                 🔊
             </button>
@@ -143,6 +146,20 @@
                 <button data-p2-skin="white" class="p2-skin-btn w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#f8fafc] opacity-75 hover:opacity-100 transition" title="ピュアホワイト"></button>
             </div>
 
+            <!-- 会場・演出オプション（試合モード・ラリーモード・対人戦(2P)時のみ表示） -->
+            <div id="stage-options" class="flex flex-wrap items-center justify-center gap-2 mb-3 sm:mb-4 bg-slate-800/80 px-3 py-1.5 rounded-2xl border border-slate-700 text-[11px] sm:text-xs font-bold">
+                <div class="flex items-center space-x-1">
+                    <span class="text-slate-400">背景:</span>
+                    <button data-court="gym" class="court-btn px-2 py-1 rounded-lg bg-sky-600 text-white transition">体育館</button>
+                    <button data-court="arena" class="court-btn px-2 py-1 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600 transition">アリーナ</button>
+                    <button data-court="beach" class="court-btn px-2 py-1 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600 transition">ビーチ</button>
+                </div>
+                <div class="flex items-center space-x-1 border-l border-slate-600 pl-2">
+                    <button id="toggle-spectators" class="px-2 py-1 rounded-lg bg-emerald-600 text-white transition">観客: ON</button>
+                    <button id="toggle-referee" class="px-2 py-1 rounded-lg bg-emerald-600 text-white transition">審判: ON</button>
+                </div>
+            </div>
+
             <!-- ラリーモード説明（ラリーモード時のみ表示） -->
             <div id="rally-mode-info" class="hidden mb-3 sm:mb-4 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-bold">
                 歴戦の猛者と何回続くかな！！😍
@@ -182,6 +199,74 @@
                 POINT!
             </span>
         </div>
+
+        <!-- 操作方法・技の説明モーダル -->
+        <div id="tutorial-modal" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md rounded-xl flex items-center justify-center p-3 sm:p-5 z-40">
+            <div class="w-full max-w-2xl max-h-full bg-slate-800 border-2 border-sky-500/50 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-left">
+                <!-- モーダルヘッダー -->
+                <div class="flex items-center justify-between px-4 sm:px-5 py-3 bg-slate-900/90 border-b border-slate-700 shrink-0">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-lg sm:text-2xl">📖</span>
+                        <h3 class="text-base sm:text-xl font-black text-sky-400">操作方法 ＆ 技・ルールガイド</h3>
+                    </div>
+                    <button id="tutorial-close-x" class="w-8 h-8 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black text-sm flex items-center justify-center transition">✕</button>
+                </div>
+
+                <!-- モーダル本文 -->
+                <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto text-xs sm:text-sm leading-relaxed">
+                    <!-- 基本操作 -->
+                    <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                        <div class="font-black text-sky-300 mb-1.5 text-sm">🎮 基本操作</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-200">
+                            <div class="bg-slate-800/80 rounded-lg p-2 border border-slate-700/80">
+                                <span class="text-sky-400 font-black">1P / ソロ</span><br>
+                                移動：<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">→</kbd>（または <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">A</kbd> <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">D</kbd>）<br>
+                                跳ぶ：<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">↑</kbd>（<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">W</kbd>） ／ 打つ：<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">Space</kbd>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-lg p-2 border border-slate-700/80">
+                                <span class="text-rose-400 font-black">2P（対人戦・右）</span><br>
+                                移動：<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">→</kbd><br>
+                                跳ぶ：<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">↑</kbd> ／ 打つ：<kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px]">Enter</kbd>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1.5">※スマホ・タブレットは画面下のボタンで操作できます。</p>
+                    </div>
+
+                    <!-- 技の種類 -->
+                    <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                        <div class="font-black text-amber-300 mb-1.5 text-sm">⚡ 技の種類</div>
+                        <ul class="space-y-1.5 text-slate-200">
+                            <li><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-[11px] mr-1">スマッシュ</span> <strong>ジャンプ中 ＋ 打つ</strong>：強烈な角度で叩き込み、<strong>瞬間速度(km/h)</strong>が表示されます！</li>
+                            <li><span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black text-[11px] mr-1">ドリブンスマッシュ</span> <strong>後方からジャンプ ＋ 打つ</strong>：低い弾道で突き刺さる超高速スマッシュ！</li>
+                            <li><span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-black text-[11px] mr-1">ドロップ</span> <strong>前（ネット方向）＋ 打つ</strong>：ネット前にふんわり落とす技巧ショット。</li>
+                            <li><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-[11px] mr-1">ハイクリア</span> <strong>後（自コート奥）＋ 打つ</strong>：高く遠くへ飛ばして体勢を立て直すショット。</li>
+                            <li><span class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 font-black text-[11px] mr-1">ダイビングレシーブ</span> <strong>↓ / S / Shift ＋ 移動（または「ダイブ」ボタン）</strong>：横に飛び込んで遠い球を拾い上げる必死のレシーブ！</li>
+                            <li><span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-black text-[11px] mr-1">CPUの技</span> ネット前の<strong>ヘアピン</strong>、鋭い<strong>ドライブ</strong>、<strong>フェイント</strong>にも要注意！</li>
+                        </ul>
+                    </div>
+
+                    <!-- ルール -->
+                    <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                        <div class="font-black text-emerald-300 mb-1 text-sm">🏆 試合ルール</div>
+                        <p class="text-slate-200 text-xs">
+                            7点先取マッチ！スコアが <strong>6 - 6</strong> になると <strong>デュース</strong> に突入し、<strong>2点差</strong>がつくまで試合が続きます。<br>
+                            コート外（灰色のOUTゾーン）に落とすと相手の得点、連続で2回触るとダブルタッチ反則です。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- モーダルフッター（右下に「次回から表示しない」） -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-slate-900/90 border-t border-slate-700 shrink-0">
+                    <button id="tutorial-ok-btn" class="game-btn px-5 sm:px-7 py-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-xs sm:text-sm rounded-xl tracking-wider">
+                        閉じる（OK）
+                    </button>
+                    <label class="flex items-center space-x-2 text-xs sm:text-sm font-bold text-slate-300 hover:text-white cursor-pointer select-none ml-auto">
+                        <input id="tutorial-dont-show" type="checkbox" class="w-4 h-4 accent-sky-500 rounded cursor-pointer">
+                        <span>次回から表示しない</span>
+                    </label>
+                </div>
+            </div>
+        </div>
     </main>
 
     <!-- コントローラー（1人用：従来レイアウト） -->
@@ -198,6 +283,9 @@
 
         <!-- 右側：アクションボタン -->
         <div class="flex gap-2 sm:gap-3 w-1/2">
+            <button id="btn-dive" class="game-btn flex-1 py-3 sm:py-4 bg-orange-500 hover:bg-orange-400 active:bg-orange-300 text-white rounded-2xl font-black text-sm sm:text-lg tracking-wider border border-orange-300/60">
+                ダイブ
+            </button>
             <button id="btn-jump" class="game-btn flex-1 py-3 sm:py-4 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-400 rounded-2xl font-black text-sm sm:text-lg tracking-wider border border-emerald-400/50">
                 ジャンプ
             </button>
@@ -213,6 +301,7 @@
         <div class="flex items-center gap-1 sm:gap-2 w-1/2 bg-slate-800/70 p-1 rounded-2xl border border-sky-500/30">
             <button id="btn-p1-left" class="game-btn flex-1 py-3 sm:py-3.5 bg-slate-700 hover:bg-slate-600 active:bg-sky-600 rounded-xl font-black text-base sm:text-lg border border-slate-600">◀</button>
             <button id="btn-p1-right" class="game-btn flex-1 py-3 sm:py-3.5 bg-slate-700 hover:bg-slate-600 active:bg-sky-600 rounded-xl font-black text-base sm:text-lg border border-slate-600">▶</button>
+            <button id="btn-p1-dive" class="game-btn flex-1 py-3 sm:py-3.5 bg-orange-500 hover:bg-orange-400 active:bg-orange-300 rounded-xl font-black text-sm sm:text-base border border-orange-300/60">飛</button>
             <button id="btn-p1-jump" class="game-btn flex-1 py-3 sm:py-3.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-400 rounded-xl font-black text-sm sm:text-base border border-emerald-400/50">跳</button>
             <button id="btn-p1-swing" class="game-btn flex-1 py-3 sm:py-3.5 bg-amber-500 hover:bg-amber-400 active:bg-amber-300 text-slate-900 rounded-xl font-black text-sm sm:text-base border border-amber-300">打</button>
         </div>
@@ -221,6 +310,7 @@
         <div class="flex items-center gap-1 sm:gap-2 w-1/2 bg-slate-800/70 p-1 rounded-2xl border border-rose-500/30">
             <button id="btn-p2-left" class="game-btn flex-1 py-3 sm:py-3.5 bg-slate-700 hover:bg-slate-600 active:bg-rose-600 rounded-xl font-black text-base sm:text-lg border border-slate-600">◀</button>
             <button id="btn-p2-right" class="game-btn flex-1 py-3 sm:py-3.5 bg-slate-700 hover:bg-slate-600 active:bg-rose-600 rounded-xl font-black text-base sm:text-lg border border-slate-600">▶</button>
+            <button id="btn-p2-dive" class="game-btn flex-1 py-3 sm:py-3.5 bg-orange-500 hover:bg-orange-400 active:bg-orange-300 rounded-xl font-black text-sm sm:text-base border border-orange-300/60">飛</button>
             <button id="btn-p2-jump" class="game-btn flex-1 py-3 sm:py-3.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-400 rounded-xl font-black text-sm sm:text-base border border-emerald-400/50">跳</button>
             <button id="btn-p2-swing" class="game-btn flex-1 py-3 sm:py-3.5 bg-amber-500 hover:bg-amber-400 active:bg-amber-300 text-slate-900 rounded-xl font-black text-sm sm:text-base border border-amber-300">打</button>
         </div>
@@ -228,7 +318,7 @@
 
     <script>
         /**
-         * 棒人間バドミントン - メインゲームロジック（対人戦 2P 対応版・CPUスマッシュ強化版）
+         * 棒人間バドミントン - メインゲームロジック（スマッシュ瞬間速度表示対応版）
          * 論理解像度: 1000 x 560 に固定し、描画時にキャンバスサイズへスケーリングすることで
          * スマホからPCまで全く同じ物理演算・当たり判定で遊べるように設計しています。
          */
@@ -267,6 +357,9 @@
         const difficultySelector = document.getElementById('difficulty-selector');
         const p1ColorLabel = document.getElementById('p1-color-label');
         const p2SkinSelector = document.getElementById('p2-skin-selector');
+        const stageOptions = document.getElementById('stage-options');
+        const toggleSpectatorsBtn = document.getElementById('toggle-spectators');
+        const toggleRefereeBtn = document.getElementById('toggle-referee');
         const rallyModeInfo = document.getElementById('rally-mode-info');
         const overlay = document.getElementById('overlay');
         const overlayBadge = document.getElementById('overlay-badge');
@@ -276,6 +369,11 @@
         const shareXBtn = document.getElementById('share-x-btn');
         const resetBtn = document.getElementById('reset-btn');
         const soundBtn = document.getElementById('sound-btn');
+        const helpBtn = document.getElementById('help-btn');
+        const tutorialModal = document.getElementById('tutorial-modal');
+        const tutorialCloseX = document.getElementById('tutorial-close-x');
+        const tutorialOkBtn = document.getElementById('tutorial-ok-btn');
+        const tutorialDontShow = document.getElementById('tutorial-dont-show');
         const pointBanner = document.getElementById('point-banner');
         const pointText = document.getElementById('point-text');
         const soloControls = document.getElementById('solo-controls');
@@ -295,6 +393,24 @@
 
         let selectedP2SkinKey = localStorage.getItem('stickman_badminton_p2_skin') || 'blue';
         if (!PLAYER_SKINS[selectedP2SkinKey]) selectedP2SkinKey = 'blue';
+
+        // 会場・演出設定（localStorageに保存）
+        let selectedCourt = localStorage.getItem('stickman_badminton_court') || 'gym';
+        let showSpectators = localStorage.getItem('stickman_badminton_spectators') !== 'false';
+        let showReferee = localStorage.getItem('stickman_badminton_referee') !== 'false';
+        let crowdCheerTimer = 0; // スマッシュ・ポイント時の観客盛り上がりタイマー
+
+        // 観客データの事前生成
+        const spectatorList = [];
+        const spectatorColors = ['#38bdf8', '#f472b6', '#facc15', '#34d399', '#c084fc', '#fb923c', '#e2e8f0'];
+        for (let i = 0; i < 24; i++) {
+            spectatorList.push({
+                x: 40 + i * 40 + (Math.random() * 10 - 5),
+                row: i % 2,
+                color: spectatorColors[i % spectatorColors.length],
+                phase: Math.random() * Math.PI * 2
+            });
+        }
 
         // ゲーム状態変数
         let gameState = 'MENU'; // MENU, SERVE, PLAYING, POINT_WAIT, GAMEOVER
@@ -499,10 +615,18 @@
         let smashFlashAlpha = 0;
         let particles = [];
         let shockwaves = [];
+        let floatingTexts = []; // ★ スマッシュ瞬間速度などのフローティング表示用
 
         // 入力状態（1P・2P独立管理）
-        const keys = { left: false, right: false, up: false, swing: false };
-        const keysP2 = { left: false, right: false, up: false, swing: false };
+        const keys = { left: false, right: false, up: false, dive: false, swing: false };
+        const keysP2 = { left: false, right: false, up: false, dive: false, swing: false };
+
+        // すべての入力状態とボタンの見た目をリセット（キーの押しっぱなしバグ防止）
+        function resetAllInputs() {
+            keys.left = keys.right = keys.up = keys.dive = keys.swing = false;
+            keysP2.left = keysP2.right = keysP2.up = keysP2.dive = keysP2.swing = false;
+            document.querySelectorAll('.game-btn.active').forEach(btn => btn.classList.remove('active'));
+        }
 
         // 効果音システム（Tone.jsを使用、外部音源なし）
         let synth, noiseSynth;
@@ -557,7 +681,7 @@
                 this.vx = 0;
                 this.vy = 0;
                 this.isPlayer = isPlayer;
-                this.speed = 7.3; // プレイヤーの移動速度をさらにアップ（6.7 → 7.3）
+                this.speed = 7.3;
                 this.jumpPower = -12.8;
                 this.gravity = 0.62;
                 this.isGrounded = true;
@@ -567,6 +691,9 @@
                 this.swingTimer = 0;
                 this.swingDuration = 16;
                 this.isSmashing = false;
+                this.diveTimer = 0; // ダイビング中タイマー
+                this.diveDir = 0;   // ダイビング方向 (-1 or 1)
+                this.diveCooldown = 0; // 再使用クールダウン
                 this.emotion = 'normal';
                 this.emotionTimer = 0;
 
@@ -608,6 +735,9 @@
                 this.isGrounded = true;
                 this.swingTimer = 0;
                 this.isSmashing = false;
+                this.diveTimer = 0;
+                this.diveDir = 0;
+                this.diveCooldown = 0;
                 this.emotion = 'normal';
                 this.emotionTimer = 0;
             }
@@ -642,10 +772,36 @@
                 }
             }
 
+            dive(inputDir) {
+                if (gameState !== 'PLAYING') return false;
+                if (this.diveTimer > 0 || this.diveCooldown > 0) return false;
+                const defaultDir = this.isPlayer ? 1 : -1;
+                this.diveDir = inputDir !== 0 ? inputDir : defaultDir;
+                this.diveTimer = 26;
+                this.diveCooldown = 40;
+                this.vy = -5.2;
+                this.isGrounded = false;
+                this.swingTimer = this.swingDuration; // ダイブと同時にラケットを伸ばす
+                this.isSmashing = false;
+                this.setEmotion('smash', 26);
+                createParticles(this.x, GROUND_Y - 10, '#fb923c', 10, 4.5);
+                showBanner('DIVE!', '#fb923c', 420);
+                return true;
+            }
+
             update() {
                 if (this.emotionTimer > 0) {
                     this.emotionTimer--;
                     if (this.emotionTimer <= 0) this.emotion = 'normal';
+                }
+
+                if (this.diveCooldown > 0) this.diveCooldown--;
+
+                if (this.diveTimer > 0) {
+                    this.diveTimer--;
+                    // 飛び込み中は高速横移動、終盤は減速（着地・起き上がり）
+                    const diveSpeed = this.diveTimer > 10 ? 13.5 : 3.0;
+                    this.vx = this.diveDir * diveSpeed;
                 }
 
                 this.x += this.vx;
@@ -694,6 +850,16 @@
             getRacketHitbox() {
                 const dir = this.isPlayer ? 1 : -1;
                 const scale = this.heightScale || 1.0;
+                // ダイビング中は横方向のリーチを大きく拡張
+                if (this.diveTimer > 0) {
+                    return {
+                        x: this.x + this.diveDir * (56 * scale),
+                        y: this.y - (32 * scale),
+                        radiusX: 72 * Math.max(1.0, scale * 0.96),
+                        radiusY: 54 * Math.max(1.0, scale * 0.96),
+                        radius: 68 * Math.max(1.0, scale * 0.96)
+                    };
+                }
                 return {
                     x: this.x + dir * (34 * scale),
                     y: this.y - (52 * scale),
@@ -707,6 +873,7 @@
                 const dir = this.isPlayer ? 1 : -1;
                 const swingProgress = this.swingTimer > 0 ? (1 - this.swingTimer / this.swingDuration) : 0;
                 const scale = this.heightScale || 1.0;
+                const isDiving = this.diveTimer > 0;
 
                 const breatheOffset = this.isGrounded && Math.abs(this.vx) <= 0.5 ? Math.sin(this.idleTimer * 2) * 2.5 : 0;
                 let bodyLean = (this.vx * 0.025);
@@ -725,6 +892,13 @@
                 ctx.save();
                 ctx.translate(this.x, this.y);
                 ctx.scale(scale, scale);
+
+                // ダイビング中は身体を水平に大きく傾けて飛び込むポーズ
+                if (isDiving) {
+                    ctx.translate(0, -18);
+                    ctx.rotate(this.diveDir * 1.18);
+                    ctx.translate(0, 32);
+                }
 
                 ctx.strokeStyle = this.color;
                 ctx.lineWidth = this.bodyWidth || 5;
@@ -795,155 +969,10 @@
                     ctx.moveTo(headX - dir * 12, headY - 4);
                     ctx.lineTo(headX - dir * 20, headY + 5 - tailWave);
                     ctx.stroke();
-                } else if (this.profileId === 'mmta') {
+                } else {
                     ctx.fillStyle = this.hairColor;
                     ctx.beginPath();
-                    ctx.arc(headX, headY - 2, 13.5, Math.PI * 0.92, Math.PI * 2.08);
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 5);
-                    ctx.lineTo(headX + 12, headY - 5);
-                    ctx.stroke();
-                } else if (this.profileId === 'lcwei') {
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 4);
-                    ctx.lineTo(headX - 9, headY - 17);
-                    ctx.lineTo(headX - 2, headY - 13);
-                    ctx.lineTo(headX + 3, headY - 19);
-                    ctx.lineTo(headX + 8, headY - 13);
-                    ctx.lineTo(headX + 12, headY - 4);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 11, headY - 4);
-                    ctx.lineTo(headX + 11, headY - 4);
-                    ctx.stroke();
-                } else if (this.profileId === 'vaxe') {
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 3, 13.8, Math.PI * 0.95, Math.PI * 2.05);
-                    ctx.lineTo(headX + 8, headY - 17);
-                    ctx.lineTo(headX - 3, headY - 18);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 4);
-                    ctx.lineTo(headX + 12, headY - 4);
-                    ctx.stroke();
-                } else if (this.profileId === 'ldan') {
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2, 13.5, Math.PI * 0.95, Math.PI * 2.05);
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 4);
-                    ctx.lineTo(headX + 12, headY - 4);
-                    ctx.stroke();
-                } else if (this.profileId === 'thdyat' || this.profileId === 'knshmt' || this.profileId === 'agntng') {
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2.5, 13.4, Math.PI * 0.95, Math.PI * 2.05);
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 11.5, headY - 4);
-                    ctx.lineTo(headX + 11.5, headY - 4);
-                    ctx.stroke();
-                } else if (this.profileId === 'syqi') {
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 4);
-                    ctx.lineTo(headX - 6, headY - 17);
-                    ctx.lineTo(headX, headY - 13);
-                    ctx.lineTo(headX + 6, headY - 18);
-                    ctx.lineTo(headX + 12, headY - 4);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 11.5, headY - 4);
-                    ctx.lineTo(headX + 11.5, headY - 4);
-                    ctx.stroke();
-                } else if (this.profileId === 'aymgc') {
-                    // 山口茜選手風：丸みのあるショートボブ＋赤いヘアバンド＋小さなポニーテール
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2, 13.6, Math.PI * 0.85, Math.PI * 2.15);
-                    ctx.fill();
-                    const tailWave = Math.sin(this.idleTimer * 3 + this.walkCycle) * 3;
-                    ctx.beginPath();
-                    ctx.ellipse(headX - dir * 15, headY + 1 + tailWave * 0.4, 5.5, 4, dir * 0.35, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 4.5);
-                    ctx.lineTo(headX + 12, headY - 4.5);
-                    ctx.stroke();
-                } else if (this.profileId === 'asyng') {
-                    // アン・セヨン選手風：すっきりした黒髪ボブ＋白いヘアバンド
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2.5, 13.8, Math.PI * 0.88, Math.PI * 2.12);
-                    ctx.fill();
-                    ctx.fillRect(headX - 13.5, headY - 3, 4.5, 11);
-                    ctx.fillRect(headX + 9, headY - 3, 4.5, 11);
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.8;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 5);
-                    ctx.lineTo(headX + 12, headY - 5);
-                    ctx.stroke();
-                } else if (this.profileId === 'tzyng') {
-                    // タイ・ツーイン選手風：お団子ヘア＋赤いバンド
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2.5, 13.4, Math.PI * 0.92, Math.PI * 2.08);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.arc(headX - dir * 11, headY - 11, 5.5, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 11.5, headY - 4.5);
-                    ctx.lineTo(headX + 11.5, headY - 4.5);
-                    ctx.stroke();
-                } else if (this.profileId === 'nokhr') {
-                    // 奥原希望選手風：元気な高めのポニーテール＋紺色のヘアバンド
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2.5, 13.4, Math.PI * 0.92, Math.PI * 2.08);
-                    ctx.fill();
-                    const tailWave = Math.sin(this.idleTimer * 4 + this.walkCycle) * 4;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - dir * 10, headY - 9);
-                    ctx.quadraticCurveTo(headX - dir * 22, headY - 12 + tailWave, headX - dir * 24, headY + 2 + tailWave);
-                    ctx.quadraticCurveTo(headX - dir * 16, headY - 2 + tailWave * 0.5, headX - dir * 10, headY - 4);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = this.bandColor;
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(headX - 12, headY - 4.5);
-                    ctx.lineTo(headX + 12, headY - 4.5);
-                    ctx.stroke();
-                } else if (this.profileId === 'kvtds') {
-                    // クンラブット選手風：シャープなショートヘア＋ゴールドのヘアバンド
-                    ctx.fillStyle = this.hairColor;
-                    ctx.beginPath();
-                    ctx.arc(headX, headY - 2.5, 13.5, Math.PI * 0.95, Math.PI * 2.05);
+                    ctx.arc(headX, headY - 2.5, 13.5, Math.PI * 0.92, Math.PI * 2.08);
                     ctx.fill();
                     ctx.strokeStyle = this.bandColor;
                     ctx.lineWidth = 2.5;
@@ -1169,7 +1198,6 @@
                     this.y = GROUND_Y - this.radius;
                     const isOut = this.x < COURT_LEFT || this.x > COURT_RIGHT;
                     if (isOut) {
-                        // アウトの場合、最後に打った人の相手にポイント
                         const winner = lastHitter === 'player' ? 'cpu' : (lastHitter === 'cpu' ? 'player' : (this.x < NET_X ? 'cpu' : 'player'));
                         handlePointScored(winner, 'OUT!');
                     } else {
@@ -1226,9 +1254,9 @@
         }
 
         const player = new Stickman(220, true);
-        const player2 = new Stickman(370, true); // ダブルス時の左側前衛
+        const player2 = new Stickman(370, true);
         const cpu = new Stickman(LOGIC_WIDTH - 220, false);
-        const cpu2 = new Stickman(LOGIC_WIDTH - 370, false); // ダブルス時の右側前衛
+        const cpu2 = new Stickman(LOGIC_WIDTH - 370, false);
         const shuttle = new Shuttle();
 
         function createParticles(x, y, color, count = 12, speedScale = 6) {
@@ -1253,6 +1281,31 @@
                 alpha: 0.9,
                 color
             });
+        }
+
+        // ★ スマッシュ瞬間速度をキャンバス上に浮かび上がらせる関数
+        function createSpeedPopup(x, y, speedKmh, color = '#fbbf24') {
+            // 画面端で切れないようにX座標をクランプ
+            const safeX = Math.max(95, Math.min(LOGIC_WIDTH - 95, x));
+            const safeY = Math.max(60, y - 35);
+            floatingTexts.push({
+                x: safeX,
+                y: safeY,
+                vy: -1.4,
+                text: `${speedKmh} km/h`,
+                color: color,
+                alpha: 1.0,
+                life: 55
+            });
+        }
+
+        // ★ シャトル初速ベクトルと打点高さからリアルな瞬間速度(km/h)を算出
+        function calcSmashSpeedKmh(vx, vy, hitHeight) {
+            const rawSpeed = Math.hypot(vx, vy);
+            // 高い打点ほど少しボーナス＋微小なランダム揺らぎでリアル感を演出
+            const heightBonus = Math.max(0, (hitHeight - 100) * 0.18);
+            const variance = (Math.random() - 0.5) * 14;
+            return Math.round(rawSpeed * 22.5 + heightBonus + variance);
         }
 
         function checkRacketHit(character) {
@@ -1306,10 +1359,11 @@
                 lastHitter = currentHitter;
 
                 rallyCount++;
+                rallyCountEl.textContent = rallyCount;
+                rallyModeCountEl.textContent = rallyCount;
                 if (gameMode !== 'rally' && rallyCount > maxMatchRally) {
                     maxMatchRally = rallyCount;
                 }
-                // 各プレイヤーの「前（ネット方向）」「後（自コート奥方向）」入力判定
                 const isHumanP1 = character.isPlayer && gameMode !== 'demo';
                 const isHumanP2 = !character.isPlayer && gameMode === 'pvp';
                 let pressForward = isHumanP1 ? keys.right : (isHumanP2 ? keysP2.left : false);
@@ -1341,7 +1395,7 @@
 
                 if (character.isSmashing && shuttle.y < GROUND_Y - 75) {
                     const distFromNet = Math.abs(character.x - NET_X);
-                    // CPUの場合は確率で「スマッシュと見せかけたフェイント（ドロップ）」を繰り出す
+                    const hitHeight = GROUND_Y - shuttle.y;
                     const isCpuFeint = isCpuControlled && Math.random() < (difficulty === 'wbf' ? 0.28 : (difficulty === 'hard' ? 0.22 : 0.12));
                     if (isCpuFeint) {
                         shuttle.vx = dir * 6.4;
@@ -1352,38 +1406,42 @@
                         createShockwave(shuttle.x, shuttle.y, '#c084fc');
                         showBanner('FEINT!', '#c084fc', 550);
                     } else if (distFromNet > 300) {
-                        // プレイヤー・CPUともにスマッシュの入らない後方距離にいる時はドリブンスマッシュ
                         shuttle.vx = dir * 18.2;
                         shuttle.vy = -1.6;
                         shuttle.isSmash = true;
+                        const speedKmh = calcSmashSpeedKmh(shuttle.vx, shuttle.vy, hitHeight);
                         shakeTime = 10;
                         hitStopFrames = 2;
                         smashFlashAlpha = 0.55;
+                        crowdCheerTimer = 45;
                         playHitSound('smash');
                         createParticles(shuttle.x, shuttle.y, '#38bdf8', 20, 8);
                         createShockwave(shuttle.x, shuttle.y, '#38bdf8');
-                        showBanner('DRIVEN SMASH!', '#38bdf8', 550);
+                        createSpeedPopup(shuttle.x, shuttle.y, speedKmh, '#38bdf8');
+                        showBanner(`DRIVEN SMASH! ${speedKmh}km/h`, '#38bdf8', 750);
                     } else {
-                        shuttle.vx = dir * 15.2; // 横速度は維持
-                        shuttle.vy = 3.1; // 約2.5度水平に近づけた鋭い角度（約14.0度 → 約11.5度）
+                        shuttle.vx = dir * 15.2;
+                        shuttle.vy = 3.1;
                         shuttle.isSmash = true;
+                        const speedKmh = calcSmashSpeedKmh(shuttle.vx, shuttle.vy, hitHeight);
                         shakeTime = 12;
                         hitStopFrames = 3;
                         smashFlashAlpha = 0.65;
+                        crowdCheerTimer = 55;
                         playHitSound('smash');
                         createParticles(shuttle.x, shuttle.y, '#fbbf24', 22, 8);
                         createShockwave(shuttle.x, shuttle.y, '#fbbf24');
-                        showBanner('SMASH!!', '#fbbf24', 550);
+                        createSpeedPopup(shuttle.x, shuttle.y, speedKmh, '#fbbf24');
+                        showBanner(`SMASH!! ${speedKmh}km/h`, '#fbbf24', 750);
                     }
                 } else if (cpuShotType === 'drive') {
-                    // 少し浮遊して（軽く跳び上がって）から鋭いドライブを放つ
                     if (character.isGrounded) {
                         character.vy = -6.8;
                         character.isGrounded = false;
                         createParticles(character.x, GROUND_Y, '#f472b6', 8, 3);
                     }
                     shuttle.vx = dir * 19.5;
-                    shuttle.vy = -3.8; // ネットを越えて相手コートへ突き刺さる弾道
+                    shuttle.vy = -3.8;
                     shuttle.isSmash = false;
                     shakeTime = 8;
                     playHitSound('normal');
@@ -1483,6 +1541,7 @@
 
             gameState = 'POINT_WAIT';
             shuttle.isSmash = false;
+            crowdCheerTimer = 75;
 
             if (gameMode === 'rally') {
                 const finalRally = rallyCount;
@@ -1550,10 +1609,20 @@
                 showBanner(reasonText ? `${p2Name} POINT! (${reasonText})` : `${p2Name} POINT!`, '#fb7185', 1100);
             }
 
-            if (playerScore >= WINNING_SCORE || cpuScore >= WINNING_SCORE) {
+            // ★ デュース判定：6-6以降は2点差がつくまでゲーム終了しない
+            const isDeuceTie = playerScore >= WINNING_SCORE - 1 && cpuScore >= WINNING_SCORE - 1 && playerScore === cpuScore;
+            const isGameWon = (playerScore >= WINNING_SCORE || cpuScore >= WINNING_SCORE) && Math.abs(playerScore - cpuScore) >= 2;
+
+            if (isDeuceTie) {
+                setTimeout(() => {
+                    showBanner('DEUCE!!', '#facc15', 1000);
+                }, 650);
+            }
+
+            if (isGameWon) {
                 setTimeout(() => {
                     gameState = 'GAMEOVER';
-                    const isP1Win = playerScore >= WINNING_SCORE;
+                    const isP1Win = playerScore > cpuScore;
 
                     if (isPvp) {
                         overlayBadge.textContent = '2P MATCH RESULT!';
@@ -1681,7 +1750,6 @@
             character.speed = config.speed;
 
             if (gameState === 'SERVE' && server === mySide) {
-                // ダブルス時は後衛（back）のみサーブを担当
                 if (isFront) {
                     character.vx = 0;
                     return;
@@ -1740,10 +1808,8 @@
 
             let targetX = isLeft ? cpuLeftHomeX : cpuHomeX;
             if (isFront) {
-                // 前衛はネット際をキープ
                 targetX = isLeft ? (NET_X - 115) : (NET_X + 115);
             } else if (role === 'back') {
-                // 後衛はコート中盤〜奥をキープ
                 targetX = isLeft ? (NET_X - 285) : (NET_X + 285);
             }
 
@@ -1755,14 +1821,12 @@
             if (shuttleComing) {
                 const predictX = isNetTopBall ? (NET_X - dir * 32) : (shuttle.x + shuttle.vx * 10);
                 if (role === 'front') {
-                    // 前衛はネット寄り（240px以内）の球を積極的に追う
                     const inFrontZone = Math.abs(predictX - NET_X) < 240;
                     if (inFrontZone || isNetTopBall) {
                         if (isLeft) targetX = Math.max(NET_X - 230, Math.min(NET_X - 30, predictX - 20));
                         else targetX = Math.max(NET_X + 30, Math.min(NET_X + 230, predictX + 20));
                     }
                 } else if (role === 'back') {
-                    // 後衛は後方（160pxより奥）の球を主に追う
                     if (Math.abs(predictX - NET_X) >= 160) {
                         if (isLeft) targetX = Math.max(45, Math.min(NET_X - 150, predictX - 26));
                         else targetX = Math.max(NET_X + 150, Math.min(LOGIC_WIDTH - 45, predictX + 26));
@@ -1829,22 +1893,153 @@
         }
 
         function drawCourt() {
-            const bgGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-            bgGrad.addColorStop(0, '#0f172a');
-            bgGrad.addColorStop(1, '#1e293b');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, LOGIC_WIDTH, GROUND_Y);
+            const time = performance.now() * 0.005;
+            if (crowdCheerTimer > 0) crowdCheerTimer--;
 
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
-            for (let i = 100; i < LOGIC_WIDTH; i += 220) {
-                ctx.fillRect(i, 60, 120, 180);
+            // 1. 背景＆コートカラーのバリエーション描画
+            if (selectedCourt === 'arena') {
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+                bgGrad.addColorStop(0, '#09090b');
+                bgGrad.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, LOGIC_WIDTH, GROUND_Y);
+
+                // スポットライト演出
+                ctx.save();
+                ctx.fillStyle = 'rgba(250, 204, 21, 0.06)';
+                ctx.beginPath();
+                ctx.moveTo(220, 0); ctx.lineTo(60, GROUND_Y); ctx.lineTo(420, GROUND_Y); ctx.closePath(); ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(780, 0); ctx.lineTo(580, GROUND_Y); ctx.lineTo(940, GROUND_Y); ctx.closePath(); ctx.fill();
+                ctx.restore();
+            } else if (selectedCourt === 'beach') {
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y - 70);
+                skyGrad.addColorStop(0, '#0284c7');
+                skyGrad.addColorStop(1, '#bae6fd');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, LOGIC_WIDTH, GROUND_Y - 70);
+
+                // 太陽
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(840, 95, 38, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 海
+                ctx.fillStyle = '#0ea5e9';
+                ctx.fillRect(0, GROUND_Y - 70, LOGIC_WIDTH, 70);
+            } else {
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+                bgGrad.addColorStop(0, '#0f172a');
+                bgGrad.addColorStop(1, '#1e293b');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, LOGIC_WIDTH, GROUND_Y);
+
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
+                for (let i = 100; i < LOGIC_WIDTH; i += 220) {
+                    ctx.fillRect(i, 60, 120, 180);
+                }
             }
 
-            ctx.fillStyle = '#065f46';
+            // 2. 観客の描画（ON時）
+            if (showSpectators) {
+                // 観客席スタンド背景
+                ctx.fillStyle = selectedCourt === 'beach' ? 'rgba(180, 83, 9, 0.35)' : 'rgba(15, 23, 42, 0.65)';
+                ctx.fillRect(0, GROUND_Y - 68, LOGIC_WIDTH, 68);
+
+                spectatorList.forEach(s => {
+                    const isCheering = crowdCheerTimer > 0;
+                    const bounce = isCheering
+                        ? Math.abs(Math.sin(time * 2.5 + s.phase)) * 12
+                        : Math.abs(Math.sin(time * 0.6 + s.phase)) * 2;
+                    const baseY = (s.row === 0 ? GROUND_Y - 20 : GROUND_Y - 40) - bounce;
+
+                    ctx.save();
+                    ctx.globalAlpha = selectedCourt === 'arena' ? 0.85 : 0.7;
+                    ctx.fillStyle = s.color;
+                    ctx.strokeStyle = s.color;
+                    ctx.lineWidth = 3;
+
+                    // 頭
+                    ctx.beginPath();
+                    ctx.arc(s.x, baseY - 12, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    // 胴体
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, baseY - 7);
+                    ctx.lineTo(s.x, baseY + 8);
+                    ctx.stroke();
+                    // 両腕（盛り上がり時はバンザイ！）
+                    ctx.beginPath();
+                    if (isCheering) {
+                        ctx.moveTo(s.x, baseY - 3); ctx.lineTo(s.x - 7, baseY - 13);
+                        ctx.moveTo(s.x, baseY - 3); ctx.lineTo(s.x + 7, baseY - 13);
+                    } else {
+                        ctx.moveTo(s.x, baseY - 3); ctx.lineTo(s.x - 6, baseY + 4);
+                        ctx.moveTo(s.x, baseY - 3); ctx.lineTo(s.x + 6, baseY + 4);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            }
+
+            // 3. 審判の描画（ON時：ネット中央奥の審判台）
+            if (showReferee) {
+                const refX = NET_X;
+                const chairTopY = GROUND_Y - 165;
+                ctx.save();
+                // 審判台の脚
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(refX - 18, GROUND_Y); ctx.lineTo(refX - 12, chairTopY);
+                ctx.moveTo(refX + 18, GROUND_Y); ctx.lineTo(refX + 12, chairTopY);
+                ctx.moveTo(refX - 15, chairTopY + 55); ctx.lineTo(refX + 15, chairTopY + 55);
+                ctx.moveTo(refX - 14, chairTopY + 110); ctx.lineTo(refX + 14, chairTopY + 110);
+                ctx.stroke();
+                // 座面
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(refX - 16, chairTopY - 4, 32, 6);
+                // 審判（棒人間）
+                ctx.strokeStyle = '#f8fafc';
+                ctx.fillStyle = '#f8fafc';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.arc(refX, chairTopY - 32, 7.5, 0, Math.PI * 2);
+                ctx.fill();
+                // 審判の目線（シャトルを追う）
+                const lookX = Math.max(-3, Math.min(3, (shuttle.x - refX) * 0.01));
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(refX + lookX - 2, chairTopY - 32, 1.4, 0, Math.PI * 2);
+                ctx.arc(refX + lookX + 2, chairTopY - 32, 1.4, 0, Math.PI * 2);
+                ctx.fill();
+                // 胴体（グレーの審判服風）
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.beginPath();
+                ctx.moveTo(refX, chairTopY - 24);
+                ctx.lineTo(refX, chairTopY - 4);
+                ctx.stroke();
+                // 脚
+                ctx.beginPath();
+                ctx.moveTo(refX, chairTopY - 4);
+                ctx.lineTo(refX + 10, chairTopY + 10);
+                ctx.lineTo(refX + 10, chairTopY + 26);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 4. コート床面
+            if (selectedCourt === 'arena') {
+                ctx.fillStyle = '#1d4ed8';
+            } else if (selectedCourt === 'beach') {
+                ctx.fillStyle = '#f59e0b';
+            } else {
+                ctx.fillStyle = '#065f46';
+            }
             ctx.fillRect(0, GROUND_Y, LOGIC_WIDTH, LOGIC_HEIGHT - GROUND_Y);
 
-            // コート外（アウトゾーン）の塗りつぶし
-            ctx.fillStyle = '#334155';
+            ctx.fillStyle = selectedCourt === 'beach' ? '#d97706' : '#334155';
             ctx.fillRect(0, GROUND_Y, COURT_LEFT, LOGIC_HEIGHT - GROUND_Y);
             ctx.fillRect(COURT_RIGHT, GROUND_Y, LOGIC_WIDTH - COURT_RIGHT, LOGIC_HEIGHT - GROUND_Y);
 
@@ -1855,7 +2050,6 @@
             ctx.lineTo(COURT_RIGHT, GROUND_Y + 2);
             ctx.stroke();
 
-            // ベースライン（アウト境界線）
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.lineWidth = 4;
             ctx.beginPath();
@@ -1865,7 +2059,6 @@
             ctx.lineTo(COURT_RIGHT, LOGIC_HEIGHT);
             ctx.stroke();
 
-            // 「OUT」ラベル表示
             ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.font = 'bold 14px "M PLUS Rounded 1c", sans-serif';
             ctx.textAlign = 'center';
@@ -1975,6 +2168,28 @@
                 ctx.fill();
             }
             ctx.globalAlpha = 1.0;
+
+            // ★ スマッシュ瞬間速度のフローティングテキスト描画
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.y += ft.vy;
+                ft.life--;
+                ft.alpha = Math.max(0, Math.min(1, ft.life / 20));
+                if (ft.life <= 0) {
+                    floatingTexts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = ft.alpha;
+                ctx.font = '900 28px "M PLUS Rounded 1c", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.lineWidth = 6;
+                ctx.strokeStyle = '#0f172a';
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
         }
 
         function drawSmashSpeedLines() {
@@ -2023,7 +2238,6 @@
                 cpuNameMatchEl.textContent = currentCpuProfile.name;
                 cpuNameMatchEl.style.color = currentCpuProfile.color;
             } else if (gameMode === 'demo_doubles') {
-                // 重複しない4名のスター選手をランダム選出
                 const indices = [];
                 while (indices.length < 4) {
                     const idx = Math.floor(Math.random() * CPU_ROSTER.length);
@@ -2058,6 +2272,7 @@
             cpuScore = 0;
             rallyCount = 0;
             maxMatchRally = 0;
+            floatingTexts = [];
             playerScoreEl.textContent = 0;
             cpuScoreEl.textContent = 0;
             rallyCountEl.textContent = 0;
@@ -2068,6 +2283,7 @@
             cpu.reset();
             cpu2.reset();
             shuttle.reset('player');
+            resetAllInputs();
             gameState = 'SERVE';
 
             if (gameMode === 'rally') {
@@ -2132,14 +2348,24 @@
                         player.vx = 0;
                         if (keys.left) player.vx = -player.speed;
                         if (keys.right) player.vx = player.speed;
-                        if (keys.up) player.jump();
+                        if (keys.dive && player.diveTimer <= 0) {
+                            const moveDir = keys.left ? -1 : (keys.right ? 1 : 1);
+                            player.dive(moveDir);
+                        } else if (keys.up) {
+                            player.jump();
+                        }
                         if (keys.swing) player.swing();
 
                         if (gameMode === 'pvp') {
                             cpu.vx = 0;
                             if (keysP2.left) cpu.vx = -cpu.speed;
                             if (keysP2.right) cpu.vx = cpu.speed;
-                            if (keysP2.up) cpu.jump();
+                            if (keysP2.dive && cpu.diveTimer <= 0) {
+                                const moveDirP2 = keysP2.left ? -1 : (keysP2.right ? 1 : -1);
+                                cpu.dive(moveDirP2);
+                            } else if (keysP2.up) {
+                                cpu.jump();
+                            }
                             if (keysP2.swing) cpu.swing();
                         } else {
                             updateCPU(cpu, 'single');
@@ -2196,6 +2422,11 @@
         }
 
         // キーボード操作イベント
+        window.addEventListener('blur', resetAllInputs);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) resetAllInputs();
+        });
+
         window.addEventListener('keydown', (e) => {
             if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'Enter'].includes(e.code)) {
                 e.preventDefault();
@@ -2205,6 +2436,7 @@
                 if (e.code === 'KeyA') keys.left = true;
                 if (e.code === 'KeyD') keys.right = true;
                 if (e.code === 'KeyW') keys.up = true;
+                if (e.code === 'KeyS' || e.code === 'ShiftLeft') keys.dive = true;
                 if (e.code === 'Space') {
                     if (gameState === 'MENU' || gameState === 'GAMEOVER') return;
                     keys.swing = true;
@@ -2212,6 +2444,7 @@
                 if (e.code === 'ArrowLeft') keysP2.left = true;
                 if (e.code === 'ArrowRight') keysP2.right = true;
                 if (e.code === 'ArrowUp') keysP2.up = true;
+                if (e.code === 'ArrowDown' || e.code === 'ShiftRight') keysP2.dive = true;
                 if (e.code === 'Enter') {
                     if (gameState === 'MENU' || gameState === 'GAMEOVER') return;
                     keysP2.swing = true;
@@ -2220,6 +2453,7 @@
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
                 if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
                 if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = true;
+                if (e.code === 'ArrowDown' || e.code === 'KeyS' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys.dive = true;
                 if (e.code === 'Space' || e.code === 'KeyZ' || e.code === 'Enter') {
                     if (gameState === 'MENU' || gameState === 'GAMEOVER') return;
                     keys.swing = true;
@@ -2236,16 +2470,19 @@
                 if (e.code === 'KeyA') keys.left = false;
                 if (e.code === 'KeyD') keys.right = false;
                 if (e.code === 'KeyW') keys.up = false;
+                if (e.code === 'KeyS' || e.code === 'ShiftLeft') keys.dive = false;
                 if (e.code === 'Space') keys.swing = false;
 
                 if (e.code === 'ArrowLeft') keysP2.left = false;
                 if (e.code === 'ArrowRight') keysP2.right = false;
                 if (e.code === 'ArrowUp') keysP2.up = false;
+                if (e.code === 'ArrowDown' || e.code === 'ShiftRight') keysP2.dive = false;
                 if (e.code === 'Enter') keysP2.swing = false;
             } else {
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
                 if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
                 if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = false;
+                if (e.code === 'ArrowDown' || e.code === 'KeyS' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys.dive = false;
                 if (e.code === 'Space' || e.code === 'KeyZ' || e.code === 'Enter') keys.swing = false;
             }
         });
@@ -2274,16 +2511,19 @@
         bindButton('btn-left', keys, 'left');
         bindButton('btn-right', keys, 'right');
         bindButton('btn-jump', keys, 'up');
+        bindButton('btn-dive', keys, 'dive');
         bindButton('btn-swing', keys, 'swing');
 
         bindButton('btn-p1-left', keys, 'left');
         bindButton('btn-p1-right', keys, 'right');
         bindButton('btn-p1-jump', keys, 'up');
+        bindButton('btn-p1-dive', keys, 'dive');
         bindButton('btn-p1-swing', keys, 'swing');
 
         bindButton('btn-p2-left', keysP2, 'left');
         bindButton('btn-p2-right', keysP2, 'right');
         bindButton('btn-p2-jump', keysP2, 'up');
+        bindButton('btn-p2-dive', keysP2, 'dive');
         bindButton('btn-p2-swing', keysP2, 'swing');
 
         function updateOverlayDescByMode() {
@@ -2318,13 +2558,13 @@
                 rallyRankingBox.classList.add('hidden');
                 cpuCommentBox.classList.add('hidden');
 
-                keys.left = keys.right = keys.up = keys.swing = false;
-                keysP2.left = keysP2.right = keysP2.up = keysP2.swing = false;
+                resetAllInputs();
 
                 if (gameMode === 'rally') {
                     btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 text-white shadow transition';
                     difficultySelector.classList.add('hidden');
                     p2SkinSelector.classList.add('hidden');
+                    stageOptions.classList.remove('hidden');
                     p1ColorLabel.textContent = 'マイカラー:';
                     rallyModeInfo.classList.remove('hidden');
                     soloControls.classList.remove('hidden');
@@ -2336,6 +2576,7 @@
                     btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-600 text-white shadow transition';
                     difficultySelector.classList.add('hidden');
                     p2SkinSelector.classList.remove('hidden');
+                    stageOptions.classList.remove('hidden');
                     p1ColorLabel.textContent = '1Pカラー:';
                     rallyModeInfo.classList.add('hidden');
                     soloControls.classList.add('hidden');
@@ -2347,6 +2588,7 @@
                     btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-purple-600 text-white shadow transition';
                     difficultySelector.classList.add('hidden');
                     p2SkinSelector.classList.add('hidden');
+                    stageOptions.classList.add('hidden');
                     p1ColorLabel.textContent = 'マイカラー:';
                     rallyModeInfo.classList.add('hidden');
                     soloControls.classList.add('hidden');
@@ -2358,6 +2600,7 @@
                     btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-600 text-white shadow transition';
                     difficultySelector.classList.add('hidden');
                     p2SkinSelector.classList.add('hidden');
+                    stageOptions.classList.add('hidden');
                     p1ColorLabel.textContent = 'マイカラー:';
                     rallyModeInfo.classList.add('hidden');
                     soloControls.classList.add('hidden');
@@ -2369,6 +2612,7 @@
                     btn.className = 'mode-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow transition';
                     difficultySelector.classList.remove('hidden');
                     p2SkinSelector.classList.add('hidden');
+                    stageOptions.classList.remove('hidden');
                     p1ColorLabel.textContent = 'マイカラー:';
                     rallyModeInfo.classList.add('hidden');
                     soloControls.classList.remove('hidden');
@@ -2446,6 +2690,46 @@
             });
         });
 
+        // ★ コート背景・観客・審判オプションのUI更新とイベント設定
+        function updateStageOptionsUI() {
+            document.querySelectorAll('.court-btn').forEach(b => {
+                if (b.dataset.court === selectedCourt) {
+                    b.className = 'court-btn px-2 py-1 rounded-lg bg-sky-600 text-white transition';
+                } else {
+                    b.className = 'court-btn px-2 py-1 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600 transition';
+                }
+            });
+            toggleSpectatorsBtn.textContent = showSpectators ? '観客: ON' : '観客: OFF';
+            toggleSpectatorsBtn.className = showSpectators
+                ? 'px-2 py-1 rounded-lg bg-emerald-600 text-white transition'
+                : 'px-2 py-1 rounded-lg bg-slate-700 text-slate-300 transition';
+            toggleRefereeBtn.textContent = showReferee ? '審判: ON' : '審判: OFF';
+            toggleRefereeBtn.className = showReferee
+                ? 'px-2 py-1 rounded-lg bg-emerald-600 text-white transition'
+                : 'px-2 py-1 rounded-lg bg-slate-700 text-slate-300 transition';
+        }
+        updateStageOptionsUI();
+
+        document.querySelectorAll('.court-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedCourt = btn.dataset.court;
+                localStorage.setItem('stickman_badminton_court', selectedCourt);
+                updateStageOptionsUI();
+            });
+        });
+
+        toggleSpectatorsBtn.addEventListener('click', () => {
+            showSpectators = !showSpectators;
+            localStorage.setItem('stickman_badminton_spectators', String(showSpectators));
+            updateStageOptionsUI();
+        });
+
+        toggleRefereeBtn.addEventListener('click', () => {
+            showReferee = !showReferee;
+            localStorage.setItem('stickman_badminton_referee', String(showReferee));
+            updateStageOptionsUI();
+        });
+
         shareXBtn.addEventListener('click', () => {
             const gameUrl = window.location.href;
             const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(gameUrl)}&hashtags=${encodeURIComponent('棒人間バドミントン')}`;
@@ -2458,6 +2742,7 @@
         });
         resetBtn.addEventListener('click', () => {
             resetBtn.blur();
+            resetAllInputs();
             gameState = 'MENU';
             shareXBtn.classList.add('hidden');
             rallyRankingBox.classList.add('hidden');
@@ -2490,10 +2775,37 @@
             soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
         });
 
+        // ★ 説明モーダルの開閉と「次回から表示しない」保存処理
+        const TUTORIAL_HIDE_KEY = 'stickman_badminton_hide_tutorial';
+        function openTutorialModal() {
+            tutorialDontShow.checked = localStorage.getItem(TUTORIAL_HIDE_KEY) === 'true';
+            tutorialModal.classList.remove('hidden');
+        }
+        function closeTutorialModal() {
+            if (tutorialDontShow.checked) {
+                localStorage.setItem(TUTORIAL_HIDE_KEY, 'true');
+            } else {
+                localStorage.removeItem(TUTORIAL_HIDE_KEY);
+            }
+            tutorialModal.classList.add('hidden');
+        }
+        helpBtn.addEventListener('click', () => {
+            helpBtn.blur();
+            openTutorialModal();
+        });
+        tutorialCloseX.addEventListener('click', closeTutorialModal);
+        tutorialOkBtn.addEventListener('click', closeTutorialModal);
+        tutorialModal.addEventListener('click', (e) => {
+            if (e.target === tutorialModal) closeTutorialModal();
+        });
+
         window.addEventListener('resize', resizeCanvas);
 
         window.onload = function() {
             resizeCanvas();
+            if (localStorage.getItem(TUTORIAL_HIDE_KEY) !== 'true') {
+                openTutorialModal();
+            }
             gameLoop();
         };
     </script>
