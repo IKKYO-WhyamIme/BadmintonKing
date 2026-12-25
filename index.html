@@ -617,6 +617,24 @@
         let shockwaves = [];
         let floatingTexts = []; // ★ スマッシュ瞬間速度などのフローティング表示用
 
+        // ★ サーブ調整用パラメータ（距離・高さ）
+        const serveAim = {
+            player: { dist: 0.5, height: 0.55 }, // 0.0〜1.0（dist: 飛距離, height: 高さ）
+            cpu:    { dist: 0.5, height: 0.55 }
+        };
+
+        function getServeVelocity(character) {
+            const side = character.isPlayer ? 'player' : 'cpu';
+            const dir = character.isPlayer ? 1 : -1;
+            const aim = serveAim[side];
+            const distFromNet = Math.abs(character.x - NET_X);
+            const baseBoost = distFromNet > 260 ? (distFromNet - 260) * 0.01 : 0;
+            // dist: 0(ショート)〜1(ロング), height: 0(低い)〜1(高い)
+            const vx = dir * (6.6 + aim.dist * 7.2 + baseBoost);
+            const vy = -(5.4 + aim.height * 7.2 + baseBoost * 0.6);
+            return { vx, vy };
+        }
+
         // 入力状態（1P・2P独立管理）
         const keys = { left: false, right: false, up: false, dive: false, swing: false };
         const keysP2 = { left: false, right: false, up: false, dive: false, swing: false };
@@ -1324,10 +1342,9 @@
                     if ((character.isPlayer && server === 'player') || (!character.isPlayer && server === 'cpu')) {
                         gameState = 'PLAYING';
                         lastHitter = character.isPlayer ? 'player' : 'cpu';
-                        const distFromNet = Math.abs(character.x - NET_X);
-                        const serveBoost = distFromNet > 260 ? (distFromNet - 260) * 0.014 : 0;
-                        shuttle.vx = dir * (9.8 + serveBoost * 1.1);
-                        shuttle.vy = -(8.5 + serveBoost * 0.9);
+                        const vel = getServeVelocity(character);
+                        shuttle.vx = vel.vx;
+                        shuttle.vy = vel.vy;
                         shuttle.isSmash = false;
                         playHitSound('normal');
                         createParticles(shuttle.x, shuttle.y, '#38bdf8', 8);
@@ -2087,8 +2104,40 @@
                 ctx.lineTo(lineX, GROUND_Y);
                 ctx.stroke();
                 ctx.restore();
+
+                // ★ サーブ軌道予測線の描画（人間がサーブする時のみ）
+                const isHumanServing =
+                    (server === 'player' && gameMode !== 'demo' && gameMode !== 'demo_doubles') ||
+                    (server === 'cpu' && gameMode === 'pvp');
+                if (isHumanServing) {
+                    const srvChar = server === 'player' ? player : cpu;
+                    const vel = getServeVelocity(srvChar);
+                    let px = shuttle.x;
+                    let py = shuttle.y;
+                    let pvx = vel.vx;
+                    let pvy = vel.vy;
+
+                    ctx.save();
+                    for (let i = 0; i < 65; i++) {
+                        pvx *= 0.985;
+                        pvy *= 0.985;
+                        pvy += 0.25;
+                        px += pvx;
+                        py += pvy;
+                        if (py >= GROUND_Y) break;
+                        if (i % 3 === 0) {
+                            const alpha = Math.max(0.15, 0.9 - i / 70);
+                            ctx.fillStyle = `rgba(250, 204, 21, ${alpha})`;
+                            ctx.beginPath();
+                            ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    ctx.restore();
+                }
             }
 
+            // 5. ネット（支柱・網目・白帯）の描画
             ctx.fillStyle = '#64748b';
             ctx.fillRect(NET_X - 4, NET_TOP_Y, 8, NET_HEIGHT);
 
@@ -2109,10 +2158,12 @@
                 ctx.font = 'bold 20px "M PLUS Rounded 1c", sans-serif';
                 ctx.textAlign = 'center';
                 let msg = '';
+                let subMsg = '';
                 if (gameMode === 'pvp') {
                     msg = server === 'player'
                         ? 'P1のサーブ！Spaceキー（または左の「打」）でサーブ'
                         : 'P2のサーブ！Enterキー（または右の「打」）でサーブ';
+                    subMsg = '方向キー（移動：距離 ／ 跳・飛：高さ）で軌道調整！';
                 } else if (gameMode === 'demo') {
                     msg = server === 'player'
                         ? `DEMO: ${currentCpuLeftProfile.name} のサーブ準備中...`
@@ -2125,8 +2176,16 @@
                     msg = server === 'player'
                         ? 'あなたのサーブ！「打つ！」またはスペースキーでサーブ'
                         : `${currentCpuProfile.name} のサーブ準備中...`;
+                    if (server === 'player') {
+                        subMsg = '左右ボタン：飛距離調整 ／ 跳・飛ボタン：高さ調整';
+                    }
                 }
-                ctx.fillText(msg, LOGIC_WIDTH / 2, 110);
+                ctx.fillText(msg, LOGIC_WIDTH / 2, 100);
+                if (subMsg) {
+                    ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+                    ctx.font = 'bold 15px "M PLUS Rounded 1c", sans-serif';
+                    ctx.fillText(subMsg, LOGIC_WIDTH / 2, 128);
+                }
             }
         }
 
@@ -2169,21 +2228,21 @@
             }
             ctx.globalAlpha = 1.0;
 
-            // ★ スマッシュ瞬間速度のフローティングテキスト描画
+            // ★ スマッシュ瞬間速度のフローティング表示を描画
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 const ft = floatingTexts[i];
                 ft.y += ft.vy;
                 ft.life--;
-                ft.alpha = Math.max(0, Math.min(1, ft.life / 20));
+                ft.alpha = Math.max(0, ft.life / 55);
                 if (ft.life <= 0) {
                     floatingTexts.splice(i, 1);
                     continue;
                 }
                 ctx.save();
                 ctx.globalAlpha = ft.alpha;
-                ctx.font = '900 28px "M PLUS Rounded 1c", sans-serif';
+                ctx.font = '900 26px "M PLUS Rounded 1c", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.lineWidth = 6;
+                ctx.lineWidth = 5;
                 ctx.strokeStyle = '#0f172a';
                 ctx.strokeText(ft.text, ft.x, ft.y);
                 ctx.fillStyle = ft.color;
@@ -2214,6 +2273,7 @@
 
         function startGame() {
             initAudio();
+            resetAllInputs();
             player.applyPlayerSkin(selectedSkinKey);
 
             if (gameMode === 'pvp') {
@@ -2272,7 +2332,6 @@
             cpuScore = 0;
             rallyCount = 0;
             maxMatchRally = 0;
-            floatingTexts = [];
             playerScoreEl.textContent = 0;
             cpuScoreEl.textContent = 0;
             rallyCountEl.textContent = 0;
@@ -2283,7 +2342,6 @@
             cpu.reset();
             cpu2.reset();
             shuttle.reset('player');
-            resetAllInputs();
             gameState = 'SERVE';
 
             if (gameMode === 'rally') {
@@ -2335,7 +2393,7 @@
             if (hitStopFrames > 0) {
                 hitStopFrames--;
             } else {
-                if (gameState === 'SERVE' || gameState === 'PLAYING') {
+                if (gameState === 'SERVE' || gameState === 'PLAYING' || gameState === 'POINT_WAIT') {
                     if (gameMode === 'demo') {
                         updateCPU(player, 'single');
                         updateCPU(cpu, 'single');
@@ -2345,26 +2403,44 @@
                         updateCPU(cpu, 'back');
                         updateCPU(cpu2, 'front');
                     } else {
-                        player.vx = 0;
-                        if (keys.left) player.vx = -player.speed;
-                        if (keys.right) player.vx = player.speed;
-                        if (keys.dive && player.diveTimer <= 0) {
-                            const moveDir = keys.left ? -1 : (keys.right ? 1 : 1);
-                            player.dive(moveDir);
-                        } else if (keys.up) {
-                            player.jump();
+                        if (gameState === 'SERVE' && server === 'player') {
+                            // サーブ中は方向キーを飛距離・高さ調整に割り当て
+                            player.vx = 0;
+                            if (keys.right) serveAim.player.dist = Math.min(1, serveAim.player.dist + 0.02);
+                            if (keys.left)  serveAim.player.dist = Math.max(0, serveAim.player.dist - 0.02);
+                            if (keys.up)    serveAim.player.height = Math.min(1, serveAim.player.height + 0.02);
+                            if (keys.dive)  serveAim.player.height = Math.max(0, serveAim.player.height - 0.02);
+                        } else {
+                            player.vx = 0;
+                            if (keys.left) player.vx = -player.speed;
+                            if (keys.right) player.vx = player.speed;
+                            if (keys.dive && player.diveTimer <= 0) {
+                                const moveDir = keys.left ? -1 : (keys.right ? 1 : 1);
+                                player.dive(moveDir);
+                            } else if (keys.up) {
+                                player.jump();
+                            }
                         }
                         if (keys.swing) player.swing();
 
                         if (gameMode === 'pvp') {
-                            cpu.vx = 0;
-                            if (keysP2.left) cpu.vx = -cpu.speed;
-                            if (keysP2.right) cpu.vx = cpu.speed;
-                            if (keysP2.dive && cpu.diveTimer <= 0) {
-                                const moveDirP2 = keysP2.left ? -1 : (keysP2.right ? 1 : -1);
-                                cpu.dive(moveDirP2);
-                            } else if (keysP2.up) {
-                                cpu.jump();
+                            if (gameState === 'SERVE' && server === 'cpu') {
+                                // 2Pサーブ中は方向キーを飛距離・高さ調整に割り当て
+                                cpu.vx = 0;
+                                if (keysP2.left)  serveAim.cpu.dist = Math.min(1, serveAim.cpu.dist + 0.02);
+                                if (keysP2.right) serveAim.cpu.dist = Math.max(0, serveAim.cpu.dist - 0.02);
+                                if (keysP2.up)    serveAim.cpu.height = Math.min(1, serveAim.cpu.height + 0.02);
+                                if (keysP2.dive)  serveAim.cpu.height = Math.max(0, serveAim.cpu.height - 0.02);
+                            } else {
+                                cpu.vx = 0;
+                                if (keysP2.left) cpu.vx = -cpu.speed;
+                                if (keysP2.right) cpu.vx = cpu.speed;
+                                if (keysP2.dive && cpu.diveTimer <= 0) {
+                                    const moveDirP2 = keysP2.left ? -1 : (keysP2.right ? 1 : -1);
+                                    cpu.dive(moveDirP2);
+                                } else if (keysP2.up) {
+                                    cpu.jump();
+                                }
                             }
                             if (keysP2.swing) cpu.swing();
                         } else {
@@ -2385,11 +2461,13 @@
                     cpu2.update();
                 }
 
-                checkRacketHit(player);
-                checkRacketHit(cpu);
-                if (gameMode === 'demo_doubles') {
-                    checkRacketHit(player2);
-                    checkRacketHit(cpu2);
+                if (gameState === 'SERVE' || gameState === 'PLAYING') {
+                    checkRacketHit(player);
+                    checkRacketHit(cpu);
+                    if (gameMode === 'demo_doubles') {
+                        checkRacketHit(player2);
+                        checkRacketHit(cpu2);
+                    }
                 }
 
                 shuttle.update();
@@ -2422,11 +2500,6 @@
         }
 
         // キーボード操作イベント
-        window.addEventListener('blur', resetAllInputs);
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) resetAllInputs();
-        });
-
         window.addEventListener('keydown', (e) => {
             if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'Enter'].includes(e.code)) {
                 e.preventDefault();
@@ -2485,6 +2558,12 @@
                 if (e.code === 'ArrowDown' || e.code === 'KeyS' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys.dive = false;
                 if (e.code === 'Space' || e.code === 'KeyZ' || e.code === 'Enter') keys.swing = false;
             }
+        });
+
+        // ウィンドウのフォーカス外れ・タブ切り替え時のキー押しっぱなしバグ防止
+        window.addEventListener('blur', resetAllInputs);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) resetAllInputs();
         });
 
         function bindButton(btnId, targetKeys, keyName) {
